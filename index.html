@@ -188,7 +188,7 @@ p,h1,h2{margin:0;font-weight:400}
       <div class="vr" style="left:1037px;top:197px;height:97px"></div>
       <div class="vr" style="left:1538px;top:126px;height:168px"></div>
       <p class="abs cap" style="left:1579px;top:128px">PRESETS</p>
-      <button class="pb" style="left:1579px" data-p="100,0,100">NORMAL</button>
+      <button class="pb" style="left:1579px" data-p="100,0,50">NORMAL</button>
       <button class="pb" style="left:1728px" data-p="0,100,0">LIMINAL</button>
       <div class="hr" style="left:1579px;top:245px;width:281px"></div>
       <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
@@ -206,72 +206,66 @@ p,h1,h2{margin:0;font-weight:400}
       <button class="arr" style="left:1827px" id="next" aria-label="Next location"><svg viewBox="0 0 23 23" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
     </header>
 
-    <!-- ABOUT popup -->
+    <!-- ABOUT popup: grid layout on an 8px spacing scale -->
     <style>
-    .ab-wrap{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+    .ab-wrap{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
     .ab-wrap.on{opacity:1;visibility:visible;transition:opacity .35s ease}
-    .ab{position:absolute;left:283px;top:223px;width:1355px;height:588px;background:rgba(28,28,28,.97);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;translate:0 24px;scale:.97;transition:opacity .35s var(--out),translate .5s var(--out),scale .5s var(--out)}
+    .ab{position:absolute;left:50%;top:590px;width:1344px;transform:translate(-50%,-50%);padding:48px 64px 64px;background:rgba(28,28,28,.97);border-radius:24px;box-shadow:0 32px 80px rgba(0,0,0,.55);opacity:0;translate:0 24px;scale:.97;transition:opacity .35s var(--out),translate .5s var(--out),scale .5s var(--out)}
     .ab-wrap.on .ab{opacity:1;translate:0 0;scale:1}
-    .ab>*{position:absolute;margin:0}
-    .ab .h{font-size:24px;letter-spacing:2.4px;white-space:nowrap}
-    .ab .ln{height:1px;background:rgba(169,175,180,.4)}
-    .ab .vl{width:1px;background:rgba(169,175,180,.4)}
-    .ab .big{font:400 42px/1.35 var(--disp);letter-spacing:.2em;white-space:nowrap}
+    .ab h3,.ab h2,.ab p{margin:0;font-weight:400}
+    .ab .h{font-size:22px;line-height:1;letter-spacing:.12em;padding-bottom:16px;border-bottom:1px solid rgba(169,175,180,.4)}
+    .ab .h.top{margin-bottom:40px}
+    .ab .cols{display:grid;grid-template-columns:416px 1px minmax(0,1fr);column-gap:56px}
+    .ab .div{background:rgba(169,175,180,.4)}
+    .ab .big{font:400 40px/1.3 var(--disp);letter-spacing:.2em;margin-bottom:24px}
     .ab .big b{font-weight:400;color:var(--red)}
-    .ab .tx{font-size:16px;line-height:19px;font-weight:300;color:#e6e6e6}
-    .ab .num{font:400 40px/1 var(--disp);letter-spacing:.2em}
-    .ab .ttl{font-size:20px;font-weight:600;color:var(--red);letter-spacing:.3px;white-space:nowrap}
-    .ab .ar{width:25px;height:25px;color:#fff}
-    .ab .ic{width:38px;height:38px;color:#fff}
-    .ab .x{left:1293px;top:20px;width:44px;height:44px;display:grid;place-items:center;color:#fff;transition:color .2s,transform .3s var(--out),filter .2s}
-    .ab .x:hover{color:var(--red);transform:rotate(90deg);filter:drop-shadow(0 0 5px rgba(241,91,65,.8))}
-    .ab .x svg{position:static}
+    .ab .tx{font-size:16px;line-height:1.5;font-weight:300;color:#e6e6e6}
+    .ab .tx+.tx{margin-top:16px}
+    .ab .sub{font-size:22px;line-height:1;letter-spacing:.12em;margin:40px 0 16px}
+    .ab .h.sec{margin-bottom:24px}
+    .ab .h.sec2{margin:48px 0 24px}
+    .ab .stages{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);column-gap:24px}
+    .ab .num{font:400 36px/1 var(--disp);letter-spacing:.2em;margin-bottom:16px}
+    .ab .ttl{font-size:19px;line-height:1.2;font-weight:600;letter-spacing:.03em;color:var(--red);margin-bottom:8px}
+    .ab .ar{width:24px;height:24px;color:#fff;margin-top:52px}
+    .ab .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ab .it{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:start;padding:4px 24px}
+    .ab .it:first-child{padding-left:0}
+    .ab .it+.it{border-left:1px solid rgba(169,175,180,.4)}
+    .ab .ic{width:40px;height:40px;display:grid;place-items:center;color:#fff}
+    .ab .ic svg{height:34px;width:auto;max-width:40px}
     .ab .q{opacity:0}
     .ab-wrap.on .q{animation:rise .6s var(--out) both;animation-delay:calc(.15s + var(--d,0) * .05s)}
-    .ab-wrap.on .ln.q,.ab-wrap.on .vl.q{animation-name:fadeIn}
-    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
     </style>
     <div class="ab-wrap" id="abw">
       <div class="ab" role="dialog" aria-modal="true" aria-labelledby="ab-title">
-        <p class="h q" id="ab-title" style="left:67px;top:31px;--d:0">ABOUT</p>
-        <button class="x" id="abx" aria-label="Close"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 1l20 20M21 1L1 21"/></svg></button>
-        <div class="ln q" style="left:67px;top:69px;width:1243px"></div>
-
-        <h2 class="big q" style="left:67px;top:110px;--d:1">WHAT ARE<br><b>LIMINAL</b> SPACES?</h2>
-        <p class="tx q" style="left:67px;top:241px;width:410px;--d:2">The term liminal comes from the Latin limen, meaning threshold. It originally described a transitional state between two stages of life or social identity.</p>
-        <p class="tx q" style="left:67px;top:326px;width:410px;--d:3">Today, it is also used to describe physical environments that feel familiar yet unusually empty, ambiguous, or disconnected from their expected purpose.</p>
-        <p class="h q" style="left:67px;top:423px;--d:4">ABOUT THIS PROJECT</p>
-        <p class="tx q" style="left:67px;top:462px;width:430px;--d:5">Liminal Spaces is an interactive exploration of how ordinary environments can feel unfamiliar. Adjust elements such as human presence, repetition, and lighting to see how each change affects the atmosphere of a space.</p>
-
-        <div class="vl q" style="left:552px;top:117px;height:406px"></div>
-
-        <p class="h q" style="left:606px;top:115px;--d:2">THREE STAGES OF TRANSITION</p>
-        <div class="ln q" style="left:606px;top:153px;width:710px"></div>
-        <p class="num q" style="left:606px;top:176px;--d:3">01</p>
-        <p class="ttl q" style="left:606px;top:225px;--d:3">SEPARATION</p>
-        <p class="tx q" style="left:606px;top:254px;width:150px;--d:3">Leaving a familiar state or identity.</p>
-        <svg class="ar q" style="left:803px;top:226px;--d:4" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
-        <p class="num q" style="left:860px;top:176px;--d:5">02</p>
-        <p class="ttl q" style="left:860px;top:225px;--d:5">LIMINALITY</p>
-        <p class="tx q" style="left:860px;top:254px;width:150px;--d:5">Existing between an old state and a new one.</p>
-        <svg class="ar q" style="left:1048px;top:226px;--d:6" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
-        <p class="num q" style="left:1105px;top:176px;--d:7">03</p>
-        <p class="ttl q" style="left:1105px;top:225px;--d:7">INCORPORATION</p>
-        <p class="tx q" style="left:1105px;top:254px;width:150px;--d:7">Entering a new state or identity.</p>
-
-        <p class="h q" style="left:606px;top:374px;--d:6">WHY SPACES FEEL LIMINAL</p>
-        <div class="ln q" style="left:606px;top:412px;width:710px"></div>
-        <svg class="ic q" style="left:611px;top:434px;--d:7" viewBox="0 0 38 38" fill="currentColor"><circle cx="19" cy="10" r="7.5"/><path d="M5 37c0-9 6-15 14-15s14 6 14 15z"/></svg>
-        <p class="ttl q" style="left:661px;top:430px;--d:7">ABSENCE</p>
-        <p class="tx q" style="left:661px;top:457px;width:140px;--d:7">A lack of people or activity.</p>
-        <div class="vl q" style="left:822px;top:437px;height:86px"></div>
-        <svg class="ic q" style="left:851px;top:432px;--d:8" viewBox="0 0 38 38" fill="currentColor"><path d="M19 2 36 10 19 18 2 10z"/><path d="M5 15.5 19 22l14-6.5 3 1.5-17 8-17-8z"/><path d="M5 22.5 19 29l14-6.5 3 1.5-17 8-17-8z"/></svg>
-        <p class="ttl q" style="left:900px;top:430px;--d:8">REPETITION</p>
-        <p class="tx q" style="left:900px;top:457px;width:140px;--d:8">Recurring architectural patterns.</p>
-        <div class="vl q" style="left:1063px;top:437px;height:86px"></div>
-        <svg class="ic q" style="left:1086px;top:432px;--d:9" viewBox="0 0 38 38" fill="currentColor"><path d="M19 2c-6.6 0-11 4.6-11 10.5 0 4 2.1 6.4 3.8 8.4 1.2 1.4 2.2 2.6 2.2 4.1v1h10v-1c0-1.5 1-2.7 2.2-4.1 1.7-2 3.8-4.4 3.8-8.4C30 6.6 25.6 2 19 2z"/><rect x="14" y="28" width="10" height="3" rx="1"/><rect x="15" y="32.5" width="8" height="3" rx="1.5"/></svg>
-        <p class="ttl q" style="left:1129px;top:430px;--d:9">LIGHTING</p>
-        <p class="tx q" style="left:1129px;top:457px;width:150px;--d:9">Unusual or uniform lighting that feels artificial.</p>
+        <h3 class="h top q" id="ab-title">ABOUT</h3>
+        <div class="cols">
+          <div>
+            <h2 class="big q" style="--d:1">WHAT ARE<br><b>LIMINAL</b> SPACES?</h2>
+            <p class="tx q" style="--d:2">The term liminal comes from the Latin limen, meaning threshold. It originally described a transitional state between two stages of life or social identity.</p>
+            <p class="tx q" style="--d:3">Today, it is also used to describe physical environments that feel familiar yet unusually empty, ambiguous, or disconnected from their expected purpose.</p>
+            <h3 class="sub q" style="--d:4">ABOUT THIS PROJECT</h3>
+            <p class="tx q" style="--d:5">Liminal Spaces is an interactive exploration of how ordinary environments can feel unfamiliar. Adjust elements such as human presence, repetition, and lighting to see how each change affects the atmosphere of a space.</p>
+          </div>
+          <div class="div q" style="--d:2"></div>
+          <div>
+            <h3 class="h sec q" style="--d:2">THREE STAGES OF TRANSITION</h3>
+            <div class="stages">
+              <div class="q" style="--d:3"><p class="num">01</p><p class="ttl">SEPARATION</p><p class="tx">Leaving a familiar state or identity.</p></div>
+              <svg class="ar q" style="--d:4" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
+              <div class="q" style="--d:5"><p class="num">02</p><p class="ttl">LIMINALITY</p><p class="tx">Existing between an old state and a new one.</p></div>
+              <svg class="ar q" style="--d:6" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
+              <div class="q" style="--d:7"><p class="num">03</p><p class="ttl">INCORPORATION</p><p class="tx">Entering a new state or identity.</p></div>
+            </div>
+            <h3 class="h sec2 q" style="--d:6">WHY SPACES FEEL LIMINAL</h3>
+            <div class="why">
+              <div class="it q" style="--d:7"><span class="ic"><svg viewBox="0 0 34.85 39.4" fill="currentColor"><path d="M31.38,30.75l-7.01-2.86c-1.17-.54-1.91-1.71-1.91-2.99v-1.03c0-.49.08-.98.24-1.44,0,0,4.4-5.88,4.4-11.3,0-6.77-4.33-11.13-9.68-11.13S7.74,4.36,7.74,11.13c0,5.42,4.41,11.3,4.41,11.3.16.46.24.95.24,1.44v1.03c0,1.28-.75,2.45-1.92,2.99l-7,2.86c-1.63.75-2.79,2.25-3.11,4.01l-.36,4.64h34.85l-.36-4.64C34.17,33,33.01,31.5,31.38,30.75Z"/></svg></span><div><p class="ttl">ABSENCE</p><p class="tx">A lack of people or activity.</p></div></div>
+              <div class="it q" style="--d:8"><span class="ic"><svg viewBox="0 0 39.4 41.42" fill="currentColor"><polygon points="39.4 30.47 19.7 41.42 0 30.47 7.88 26.1 19.7 32.66 31.52 26.1 39.4 30.47"/><polygon points="39.4 10.94 31.52 15.32 29.56 16.41 19.7 21.89 9.84 16.41 7.88 15.32 0 10.94 19.7 0 39.4 10.94"/><polygon points="39.4 20.79 29.85 26.1 19.7 31.74 9.55 26.1 0 20.79 7.88 16.41 19.7 22.98 31.52 16.41 39.4 20.79"/></svg></span><div><p class="ttl">REPETITION</p><p class="tx">Recurring architectural patterns.</p></div></div>
+              <div class="it q" style="--d:9"><span class="ic"><svg viewBox="0 0 20.84 34.13" fill="currentColor"><path d="M14.24,32.26h.01c-.07-.22-.28-.36-.51-.36h-6.76c-.16,0-.32.07-.42.21-.18.23-.13.57.1.75,2.18,1.69,5.23,1.69,7.41,0C14.25,32.71,14.32,32.47,14.24,32.26ZM14.62,28.32H6.23c-.6,0-1.08.48-1.08,1.08s.48,1.07,1.08,1.07h8.39c.59,0,1.08-.48,1.07-1.07C15.69,28.8,15.21,28.32,14.62,28.32ZM15.41,22.89v2.06c0,.4-.33.73-.73.73H6.17c-.4,0-.73-.33-.73-.73v-2.06c0-3.31-5.44-6.12-5.44-12.47S5.3-.6,11.56.06c5.65.6,9.83,5.87,9.22,11.52C20.18,17.13,15.41,19.79,15.41,22.89Z"/></svg></span><div><p class="ttl">LIGHTING</p><p class="tx">Unusual or uniform lighting that feels artificial.</p></div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -372,9 +366,8 @@ const abw=$('#abw'),abBtn=$('#about');
 let panelWas=false;
 function about(open){if(open===abw.classList.contains('on'))return;
   if(open){panelWas=!pnl.classList.contains('off');setPanel(false);}else if(panelWas)setPanel(true);
-  abw.classList.toggle('on',open);abBtn.classList.toggle('cur',open);if(open)$('#abx').focus({preventScroll:true});else abBtn.focus({preventScroll:true});}
+  abw.classList.toggle('on',open);abBtn.classList.toggle('cur',open);if(!open)abBtn.focus({preventScroll:true});}
 abBtn.addEventListener('click',()=>about(!abw.classList.contains('on')));
-$('#abx').addEventListener('click',()=>about(false));
 abw.addEventListener('click',e=>{if(e.target===abw)about(false);});
 
 /* ---------- routing with fades ---------- */
