@@ -129,10 +129,9 @@ p,h1,h2{margin:0;font-weight:400}
 .bar .lnk::after{top:34px}
 .lnk.cur{color:var(--red)}
 .tog{position:absolute;left:1511px;top:50px;translate:0 -50%;width:52px;height:44px;display:grid;place-items:center;color:#f5f5f5;transition:color .25s,filter .25s,transform .15s}
-.tog circle{fill:currentColor;transition:transform .45s var(--out)}
+.tog .k{transition:transform .45s var(--out)}
 .tog:hover{filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
-.tog:hover .k1{transform:translateX(16px)}.tog:hover .k2{transform:translateX(-12px)}.tog:hover .k3{transform:translateX(-12px)}
-.tog[aria-pressed=true]{color:var(--red)}
+.tog:hover .k1{transform:translateY(-7px)}.tog:hover .k2{transform:translateY(9px)}.tog:hover .k3{transform:translateY(-6px)}
 .tog:hover{color:var(--red)}
 .tog:active{transform:scale(.92)}
 .pnum{right:105px;top:50px;translate:0 -50%;font:400 30px/1 var(--disp);letter-spacing:.22em;margin-right:-.22em}
@@ -150,13 +149,13 @@ p,h1,h2{margin:0;font-weight:400}
 .sl .pc{right:0;top:0;color:var(--red);font-variant-numeric:tabular-nums}
 .sl .lo{left:0;top:66px;color:var(--mut)}
 .sl .hi{right:0;top:66px;color:var(--mut)}
-.inf{position:relative;width:22px;height:22px;display:grid;place-items:center;color:var(--mut);transition:color .2s}
+.inf{position:relative;width:22px;height:22px;display:grid;place-items:center;color:var(--mut);cursor:default;transition:color .2s}
 .inf svg{width:18px;height:18px}
-.inf:hover,.inf:focus-visible,.inf.open{color:#fff;outline:none}
+.inf:hover{color:#fff}
 .tip{position:absolute;left:-14px;top:36px;width:300px;padding:15px 18px;background:rgba(28,28,28,.96);border:1px solid rgba(169,175,180,.35);border-radius:8px;font-size:15px;line-height:1.45;letter-spacing:.2px;color:#ececec;white-space:normal;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;visibility:hidden;translate:0 8px;scale:.97;transform-origin:22px 0;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out),visibility 0s linear .25s;pointer-events:none;z-index:5}
 .tip::before{content:"";position:absolute;left:14px;top:-12px;width:0;height:0;border-left:0 solid transparent;border-right:16px solid transparent;border-bottom:12px solid rgba(169,175,180,.35)}
 .tip::after{content:"";position:absolute;left:15px;top:-10px;width:0;height:0;border-right:14px solid transparent;border-bottom:11px solid rgba(28,28,28,.96)}
-.inf:hover .tip,.inf:focus-visible .tip,.inf.open .tip{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out)}
+.inf:hover .tip{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out)}
 .sl input{position:absolute;left:-10px;top:26px;width:432px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
 .sl input:active{cursor:grabbing}
 .sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.3) var(--p))}
@@ -167,8 +166,7 @@ p,h1,h2{margin:0;font-weight:400}
 .sl input:focus-visible{outline:none}
 .sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
 .pb{position:absolute;top:168px;width:132px;height:56px;border:1px solid var(--str);border-radius:3px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,background-color .25s,text-shadow .2s}
-.pb:hover{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
-.pb.on{background:var(--red);border-color:var(--red);color:#fff;text-shadow:none}
+.pb:hover,.pb.on{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
 .pb:active{transform:scale(.97)}
 .rst{position:absolute;left:1579px;top:258px;width:281px;height:44px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
 .rst:hover{color:var(--red);text-shadow:var(--glow)}
@@ -201,7 +199,7 @@ p,h1,h2{margin:0;font-weight:400}
       <button class="lnk" style="left:1184px" data-go="locations">LOCATIONS</button>
       <button class="lnk" style="left:1349px" id="about" aria-haspopup="dialog">ABOUT</button>
       <div class="vr" style="left:1466px;top:20px;height:62px"></div>
-      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="46" height="30" viewBox="0 0 46 30" fill="none"><path d="M1 6H45M1 15H45M1 24H45" stroke="currentColor" stroke-width="2.4"/><circle class="k k1" cx="12" cy="6" r="4"/><circle class="k k2" cx="27" cy="15" r="4"/><circle class="k k3" cx="37" cy="24" r="4"/></svg></button>
+      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="32" height="27" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
       <div class="vr" style="left:1606px;top:20px;height:62px"></div>
       <button class="arr" style="left:1640px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
       <p class="abs pnum">01 / 02</p>
@@ -214,13 +212,13 @@ p,h1,h2{margin:0;font-weight:400}
     .ab-wrap.on{opacity:1;visibility:visible;transition:opacity .35s ease}
     .ab{position:absolute;left:283px;top:223px;width:1355px;height:588px;background:rgba(28,28,28,.97);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;translate:0 24px;scale:.97;transition:opacity .35s var(--out),translate .5s var(--out),scale .5s var(--out)}
     .ab-wrap.on .ab{opacity:1;translate:0 0;scale:1}
-    .ab *{position:absolute;margin:0}
+    .ab>*{position:absolute;margin:0}
     .ab .h{font-size:24px;letter-spacing:2.4px;white-space:nowrap}
     .ab .ln{height:1px;background:rgba(169,175,180,.4)}
     .ab .vl{width:1px;background:rgba(169,175,180,.4)}
     .ab .big{font:400 42px/1.35 var(--disp);letter-spacing:.2em;white-space:nowrap}
-    .ab .big b{font-weight:400;color:var(--red);position:static}
-    .ab .tx{font-size:16px;line-height:19px;color:#e6e6e6}
+    .ab .big b{font-weight:400;color:var(--red)}
+    .ab .tx{font-size:16px;line-height:19px;font-weight:300;color:#e6e6e6}
     .ab .num{font:400 40px/1 var(--disp);letter-spacing:.2em}
     .ab .ttl{font-size:20px;font-weight:600;color:var(--red);letter-spacing:.3px;white-space:nowrap}
     .ab .ar{width:25px;height:25px;color:#fff}
@@ -307,7 +305,7 @@ const SL=[
    tip:"Lighting affects how we perceive an environment. Unusual brightness, dim areas, or overly uniform illumination can make an otherwise familiar space feel artificial or unsettling."}
 ];
 $('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px">
-  <span class="nm"><span id="n-${s.id}">${s.name}</span><button class="inf" aria-label="About ${s.name}" aria-describedby="t-${s.id}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="9" r="8.2"/><path d="M9 7.6v5.6" stroke-width="1.6"/><circle cx="9" cy="5" r=".6" fill="currentColor"/></svg><span class="tip" role="tooltip" id="t-${s.id}">${s.tip}</span></button></span><span class="pc" id="p-${s.id}">0%</span>
+  <span class="nm"><span id="n-${s.id}">${s.name}</span><span class="inf" aria-describedby="t-${s.id}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="9" r="8.2"/><path d="M9 7.6v5.6" stroke-width="1.6"/><circle cx="9" cy="5" r=".6" fill="currentColor"/></svg><span class="tip" role="tooltip" id="t-${s.id}">${s.tip}</span></span></span><span class="pc" id="p-${s.id}">0%</span>
   <input type="range" id="s-${s.id}" min="0" max="100" step="0.1" value="0" aria-labelledby="n-${s.id}">
   <span class="lo">${s.lo}</span><span class="hi">${s.hi}</span></div>`).join('');
 
@@ -378,9 +376,6 @@ function about(open){if(open===abw.classList.contains('on'))return;
 abBtn.addEventListener('click',()=>about(!abw.classList.contains('on')));
 $('#abx').addEventListener('click',()=>about(false));
 abw.addEventListener('click',e=>{if(e.target===abw)about(false);});
-/* info tooltips: hover on desktop, tap on touch */
-$$('.inf').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const o=b.classList.contains('open');$$('.inf.open').forEach(x=>x.classList.remove('open'));if(!o)b.classList.add('open');}));
-document.addEventListener('click',()=>$$('.inf.open').forEach(x=>x.classList.remove('open')));
 
 /* ---------- routing with fades ---------- */
 let cur='',first=true;
