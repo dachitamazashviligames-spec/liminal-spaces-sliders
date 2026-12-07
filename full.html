@@ -28,26 +28,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 </head>
 <body>
 
-<!-- ============ TITLE SCREEN ============ -->
-<style>
-#home{background:#000;display:none;place-items:center}
-#home.on{display:grid}
-.ttl{display:grid;justify-items:center;gap:clamp(24px,3vw,48px)}
-.mark{display:flex;gap:.28em;font:400 clamp(44px,5.8vw,112px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap}
-.mark .l{color:var(--red);animation:focusIn 1.8s cubic-bezier(.2,.7,.2,1) .3s both}
-.mark .s{color:#fff;animation:fade 1s ease both}
-.enter{font:400 clamp(24px,2.3vw,44px)/1 var(--txt);letter-spacing:.04em;color:#fff;padding:12px 22px;border:1px solid transparent;transition:color .2s,border-color .2s;animation:fade .8s ease 1.9s both}
-.enter:hover{color:var(--red);border-color:rgba(240,83,58,.5)}
-@keyframes focusIn{from{opacity:.75;filter:blur(9px);transform:translate(-.25em,1.9em)}to{opacity:1;filter:blur(0);transform:none}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-</style>
-<section class="scr" id="home" aria-label="Title">
-  <div class="ttl">
-    <h1 class="mark"><span class="l">LIMINAL</span><span class="s">SPACES</span></h1>
-    <button class="enter" data-go="locations">ENTER</button>
-  </div>
-</section>
-
 <!-- ============ SHARED HEADER (locations / places) ============ -->
 <style>
 .logo{font:400 clamp(22px,2.5vw,48px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;margin:0;cursor:pointer}
@@ -68,39 +48,83 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media(max-width:420px){.pager span{display:none}}
 </style>
 
+<!-- ============ FIXED 1920x1080 ARTBOARDS (scaled to fit, like Figma's "Fit") ============ -->
+<style>
+.fx{position:fixed;inset:0;background:#000;overflow:hidden}
+.fx.on{display:block}
+.art{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%;overflow:hidden}
+.abs{position:absolute;margin:0;white-space:nowrap}
+</style>
+
+<!-- ============ HOMEPAGE (Homepage_Intro → Homepage_Ready) ============ -->
+<style>
+.home{background:#000}
+.h-lim{left:620px;top:657px;font:400 128px/normal var(--disp);color:#f15b41;translate:-47px -229px}
+.h-spa{left:983px;top:420px;display:flex;font:400 128px/normal var(--disp);color:#fff;translate:10px 8px}
+.h-spa span{display:inline-block}
+.enter{position:absolute;left:875px;top:582px;padding:10px;font:300 48px/normal var(--txt);color:#fff;letter-spacing:0;cursor:pointer}
+.enter i{position:absolute;left:50%;top:63px;height:2px;width:0;background:#f15b41;translate:-50% 0;transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.enter:hover i,.enter:focus-visible i{width:calc(100% - 20px)}
+.enter:focus-visible{outline:none}
+.home.play .h-lim{animation:limO 4s linear both,limB 4s linear both,limT 4s linear both}
+.home.play .h-spa{animation:spaO 4s linear both,spaT 4s linear both}
+.home.play .h-spa span{animation:spaG 4s linear both}
+.home.play .enter{animation:entO 4s linear both}
+@keyframes limO{0%{opacity:0}7.5%{opacity:0;animation-timing-function:cubic-bezier(.767,0,.5,1)}25%,100%{opacity:1}}
+@keyframes limB{0%{filter:blur(15px)}7.5%{filter:blur(15px);animation-timing-function:cubic-bezier(.983,0,.164,1)}25%,100%{filter:blur(0)}}
+@keyframes limT{0%{translate:-47px -1.868px;animation-timing-function:cubic-bezier(.991,0,.302,1)}25%,100%{translate:-47px -229px}}
+@keyframes spaO{0%{opacity:0}20%{opacity:0;animation-timing-function:cubic-bezier(.99,0,.3,1)}37.5%,100%{opacity:1}}
+@keyframes spaT{0%{translate:-104px 8px}12.5%{translate:-104px 8px;animation-timing-function:cubic-bezier(.99,0,.3,1)}37.5%,100%{translate:10px 8px}}
+@keyframes spaG{0%{transform:translateX(calc(var(--i) * -210px))}12.5%{transform:translateX(calc(var(--i) * -210px));animation-timing-function:cubic-bezier(.99,0,.3,1)}37.5%,100%{transform:none}}
+@keyframes entO{0%{opacity:0}37.5%{opacity:0;animation-timing-function:cubic-bezier(.99,0,.3,1)}50%,100%{opacity:1}}
+</style>
+<section class="scr fx" id="home" aria-label="Title">
+  <div class="art home">
+    <p class="abs h-lim">LIMINAL</p>
+    <h1 class="abs h-spa" aria-label="Liminal Spaces"><span style="--i:0">S</span><span style="--i:1">P</span><span style="--i:2">A</span><span style="--i:3">C</span><span style="--i:4">E</span><span style="--i:5">S</span></h1>
+    <button class="enter" data-go="locations">ENTER<i></i></button>
+  </div>
+</section>
+
 <!-- ============ LOCATION SELECT ============ -->
 <style>
-#locations{background:#14130f url(img/select-bg.webp) center/cover;overflow:auto}
-.ls{min-height:100%;padding:clamp(20px,3.2vw,62px) max(3vw,16px) clamp(28px,3vw,60px)}
-.ls-in{padding-inline:clamp(0px,2.6vw,50px);margin-top:clamp(28px,4.2vw,80px)}
-.eyebrow{font-size:clamp(12px,.85vw,16px);letter-spacing:.24em;color:var(--dim);margin:0}
-.ls h2{font:400 clamp(34px,3.2vw,62px)/1.1 var(--disp);letter-spacing:.26em;margin:clamp(6px,.6vw,12px) 0 0}
-.bar{width:78px;height:4px;background:var(--red);margin:clamp(20px,1.8vw,34px) 0 clamp(14px,1.2vw,22px)}
-.ls p.lead{margin:0;font-size:clamp(14px,1vw,19px);letter-spacing:.24em;line-height:1.45;color:#d9d6cf;max-width:60ch}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.5vw,68px);margin-top:clamp(28px,2.6vw,50px)}
-.card{position:relative;display:block;aspect-ratio:825/584;border:4px solid #77777a;background:#000;overflow:hidden;padding:0;text-align:left;transition:border-color .25s}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card .lab{position:absolute;inset:auto 0 0;padding:clamp(10px,.9vw,16px) clamp(14px,1.1vw,22px);background:rgba(18,18,18,.82);font-size:clamp(14px,1vw,20px);font-weight:600;letter-spacing:.24em;color:#e8e6e0}
-.card .lab i{font-style:normal;color:#8d8b86;margin-right:.6em;transition:color .25s}
-.card:hover,.card:focus-visible{border-color:var(--red);outline:none}
-.card:hover img,.card:focus-visible img{transform:scale(1.07)}
-.card:hover .lab i,.card:focus-visible .lab i{color:var(--red)}
-@media(max-width:700px){.cards{grid-template-columns:1fr}.ls h2{letter-spacing:.14em}.ls p.lead{letter-spacing:.14em}}
+.ls-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ls-dim{position:absolute;inset:0;background:rgba(28,28,28,.9)}
+.ls-logo{left:56px;top:47px;font:400 48px/normal var(--disp);color:#fff;cursor:pointer}
+.ls-logo b{font-weight:400;color:#f15b41}
+.ls-eye{left:107px;top:169px;font:400 16px/normal var(--txt);letter-spacing:3.2px;color:#a9afb4}
+.ls-h{left:107px;top:183px;font:400 64px/normal var(--disp);letter-spacing:12.8px;color:#fff}
+.ls-line{position:absolute;left:108px;top:286px;width:77px;height:6px;background:#f15b41}
+.ls-sub{left:107px;top:302px;font:400 20px/26px var(--txt);letter-spacing:4px;color:#a9afb4}
+.lc{position:absolute;top:404px;width:815px;height:575px;padding:0;overflow:hidden;background:#000;cursor:pointer;text-align:left}
+.lc img{position:absolute;left:0;top:0;width:815px;height:575px;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lc .st{position:absolute;inset:0;border:5px solid #797e82;transition:border-color .25s}
+.lc .bd{position:absolute;left:0;top:522px;width:815px;height:53px;background:rgba(0,0,0,.6)}
+.lc .n,.lc .t{position:absolute;top:537px;font:400 20px/26px var(--txt);letter-spacing:4px;white-space:nowrap}
+.lc .n{left:20px;color:#797e82;transition:color .25s}
+.lc .t{left:59px;color:#a9afb4}
+.lc:hover img,.lc:focus-visible img{transform:scale(1.08)}
+.lc:hover .st,.lc:focus-visible .st{border-color:#f15b41}
+.lc:hover .n,.lc:focus-visible .n{color:#f15b41}
+.lc:focus-visible{outline:none}
 </style>
-<section class="scr" id="locations" aria-label="Select a location">
-  <div class="ls">
-    <p class="logo" data-go="home"><b>LIMINAL</b> SPACES</p>
-    <div class="ls-in">
-      <p class="eyebrow">LOCATIONS</p>
-      <h2>Select a Location</h2>
-      <div class="bar"></div>
-      <p class="lead">EXPLORE DIFFERENT ENVIRONMENTS.<br>DISCOVER THE UNFAMILIAR WITHIN THE FAMILIAR.</p>
-      <div class="cards">
-        <button class="card" data-go="hallway"><img src="img/card-hallway.webp" alt=""><span class="lab"><i>01</i>OFFICE HALLWAY</span></button>
-        <button class="card" data-go="suburban"><img src="img/card-suburban.webp" alt=""><span class="lab"><i>02</i>SUBURBAN STREET</span></button>
-      </div>
-    </div>
+<section class="scr fx" id="locations" aria-label="Select a location">
+  <div class="art">
+    <img class="ls-bg" src="img/select-bg.webp" alt="">
+    <div class="ls-dim"></div>
+    <p class="abs ls-logo" data-go="home"><b>LIMINAL</b> SPACES</p>
+    <p class="abs ls-eye">LOCATIONS</p>
+    <h2 class="abs ls-h">Select a Location</h2>
+    <div class="ls-line"></div>
+    <p class="abs ls-sub">EXPLORE DIFFERENT ENVIRONMENTS.<br>DISCOVER THE UNFAMILIAR WITHIN THE FAMILIAR.</p>
+    <button class="lc" style="left:108px" data-go="hallway"><img src="img/card-hallway.webp" alt=""><span class="bd"></span><span class="n">01</span><span class="t">OFFICE HALLWAY</span><span class="st"></span></button>
+    <button class="lc" style="left:1000px" data-go="suburban"><img src="img/card-suburban.webp" alt=""><span class="bd"></span><span class="n">02</span><span class="t">SUBURBAN STREET</span><span class="st"></span></button>
   </div>
+</section>
+
+<!-- ============ SUBURBAN (image only, as in Figma) ============ -->
+<section class="scr fx" id="suburban" aria-label="Suburban street">
+  <div class="art"><img class="ls-bg" src="img/suburban.webp" alt="Suburban street"></div>
 </section>
 
 <!-- ============ PLACE VIEW (hallway + suburban share it) ============ -->
@@ -187,7 +211,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PLACES=['hallway','suburban'];
+const PLACES=['hallway','suburban'];const SCREENS=['home','locations','suburban'];
 
 /* ---------- sliders ---------- */
 const SL=[
@@ -262,31 +286,29 @@ $('#about').addEventListener('click',e=>{e.preventDefault();say('ABOUT is not bu
 
 /* ---------- routing ---------- */
 let cur='';
+let first=true;
 function route(){
-  let r=location.hash.slice(1)||'home';
+  let r=location.hash.slice(1)||(window.FIGMA_LINKS?'hallway':'home');
   if(!['home','locations',...PLACES].includes(r))r='home';
   cur=r;
-  $('#home').classList.toggle('on',r==='home');
-  $('#locations').classList.toggle('on',r==='locations');
-  const isPlace=PLACES.includes(r);
-  $('#place').classList.toggle('on',isPlace);
-  if(r==='home'){ // replay the title animation
-    $$('#home .l,#home .s,#home .enter').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
-  }
-  if(isPlace){
-    const i=PLACES.indexOf(r);
-    $('#pnum').textContent=`0${i+1} / 0${PLACES.length}`;
-    $('#prev').disabled=i===0;$('#next').disabled=i===PLACES.length-1;
-    const hall=r==='hallway';
-    tog.hidden=!hall;
-    panel.style.display=hall?'':'none';
-    show(hall?hallSrc():'img/suburban.webp',true);
+  SCREENS.forEach(id=>$('#'+id).classList.toggle('on',r===id));
+  $('#place').classList.toggle('on',r==='hallway');
+  const h=$('#home .home');
+  if(r==='home'){h.classList.remove('play');if(first){void h.offsetWidth;h.classList.add('play');}}
+  first=false;
+  if(r==='hallway'){
+    $('#pnum').textContent='01 / 02';
+    $('#prev').disabled=true;$('#next').disabled=false;
+    show(hallSrc(),true);
   }
 }
 const go=r=>{if(location.hash.slice(1)===r)route();else location.hash=r;};
 document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){e.preventDefault();go(t.dataset.go);}});
 $('#prev').addEventListener('click',()=>go(PLACES[PLACES.indexOf(cur)-1]));
 $('#next').addEventListener('click',()=>go(PLACES[PLACES.indexOf(cur)+1]));
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+fit();addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur==='suburban')history.back();});
 addEventListener('hashchange',route);
 route();
 

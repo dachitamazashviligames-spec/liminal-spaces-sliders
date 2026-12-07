@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liminal Spaces Hallway</title>
+<meta name="claude:search" content="The interactive part of a liminal-spaces prototype: three draggable sliders for human presence, repetition and lighting over a full-bleed office hallway photo that crossfades to match. Smoky dark control panel with red accents, presets and reset.">
+<link rel="stylesheet" href="https://use.typekit.net/ovl8ilb.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the user's own Figma design, kept faithful: quiet, eerie, precise.
+   IDEA: an environment control desk laid over the space it controls.
+   PICTURE: full-bleed renders of each place; the hallway crossfades as the sliders move.
+   COLOUR and TYPE: charcoal, smoky panels, signal red #f0533a; Ludd for display, Bahnschrift for text.
+   LAYOUT: four screens (title, locations, hallway, suburban) switched by hash; sliders stack on narrow screens. */
+@font-face{font-family:"Ludd Local";src:url("fonts/Ludd.woff2") format("woff2"),local("Ludd 1.5"),local("Ludd");font-display:swap}
+:root{color-scheme:dark;--bar:#1c1c1c;--panel:rgba(24,22,18,.72);--ink:#f2f0ea;--dim:#b9b5ab;--red:#f0533a;--line:rgba(255,255,255,.22);--track:rgba(255,255,255,.16);
+--disp:"Ludd Local","Ludd",Jura,sans-serif;--txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:var(--ink);font:400 16px/1.4 var(--txt);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.scr{position:fixed;inset:0;display:none}.scr.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transition:opacity .38s ease}
+.stage img.off{opacity:0}
+.panel{position:relative;border-top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2.6vw,52px);background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(14px,1.3vw,26px) max(3vw,16px) clamp(16px,1.6vw,30px);transition:transform .35s ease,opacity .35s ease}
+.panel.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cap{font-size:clamp(12px,.85vw,16px);letter-spacing:.2em;color:var(--dim);margin:0 0 clamp(10px,1vw,20px);text-transform:uppercase}
+.sl-wrap .cap{padding-bottom:clamp(10px,1vw,20px);border-bottom:1px solid var(--line);margin-bottom:clamp(14px,1.2vw,22px)}
+.sls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sl{padding-inline:clamp(14px,2.7vw,52px);border-inline-start:1px solid var(--line)}
+.sl:first-child{padding-inline-start:0;border:0}
+.sl:last-child{padding-inline-end:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:.2em}
+.nm{font-size:clamp(15px,1.05vw,20px);font-weight:400;letter-spacing:.2em}
+.pc{color:var(--red);font-size:clamp(15px,1.05vw,20px);font-variant-numeric:tabular-nums}
+.ends{color:var(--dim);font-size:clamp(14px,1vw,19px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0;background:transparent;cursor:grab;touch-action:none;--p:0%}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--track) var(--p))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--red);border:0;transition:box-shadow .15s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:0}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 7px rgba(240,83,58,.28)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
+.pre{border-inline-start:1px solid var(--line);padding-inline-start:clamp(14px,1.4vw,28px);display:flex;flex-direction:column}
+.pbtns{display:flex;gap:clamp(10px,1vw,18px)}
+.pbtns button{border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 clamp(14px,1.3vw,26px);min-height:44px;letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:400}
+.pbtns button:hover,.pbtns button.on{border-color:var(--red);color:var(--red)}
+.rst{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(10px,.9vw,16px);border-top:1px solid var(--line);padding-top:clamp(8px,.8vw,14px);letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:400;min-height:44px}
+.rst:hover{color:var(--red)}
+@media(max-width:980px){.panel{grid-template-columns:1fr}.pre{border:0;padding:0}.pre .cap{display:none}}
+@media(max-width:700px){.sls{grid-template-columns:1fr;gap:18px}.sl{padding:0;border:0}.panel{max-height:100dvh;overflow:auto}}
+</style>
+<div class="stage" aria-hidden="true"><img id="imA" alt=""><img id="imB" class="off" alt=""></div>
+<section class="panel" id="panel" aria-label="Adjust environment">
+    <div class="sl-wrap">
+      <p class="cap">Adjust environment</p>
+      <div class="sls" id="sls"></div>
+    </div>
+    <div class="pre">
+      <p class="cap">Presets</p>
+      <div class="pbtns">
+        <button data-p="100,0,100">NORMAL</button>
+        <button data-p="0,100,0">LIMINAL</button>
+      </div>
+      <button class="rst" id="rst">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>
+        RESET
+      </button>
+    </div>
+  </section>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- sliders ---------- */
+const SL=[
+  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100]},
+  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100]},
+  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100]}
+];
+$('#sls').innerHTML=SL.map(s=>`<div class="sl">
+  <div class="row"><span class="nm" id="n-${s.id}">${s.name}</span><span class="pc" id="p-${s.id}">0%</span></div>
+  <input type="range" id="s-${s.id}" min="0" max="100" step="0.1" value="0" aria-labelledby="n-${s.id}">
+  <div class="row ends"><span>${s.lo}</span><span>${s.hi}</span></div></div>`).join('');
+
+const nearest=(v,stops)=>stops.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+const val={h:0,r:0,l:0},tw={};
+const key=()=>`${val.h}-${val.r}-${val.l}`;
+
+/* ---------- image cache + crossfade ---------- */
+const cache={};
+const load=src=>cache[src]||(cache[src]=new Promise(res=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>res(i.src));i.onerror=()=>res(null);i.src=src;}));
+let front=$('#imA'),back=$('#imB'),shown='',want='';
+function show(src,instant){
+  want=src;
+  load(src).then(u=>{
+    if(!u||want!==src||shown===src)return;
+    if(instant||!shown){front.src=u;front.classList.remove('off');back.classList.add('off');shown=src;return;}
+    back.src=u;back.classList.remove('off');front.classList.add('off');
+    [front,back]=[back,front];shown=src;
+  });
+}
+const hallSrc=()=>`img/${key()}.webp`;
+
+function paint(s,raw){
+  const el=$('#s-'+s.id);el.value=raw;el.style.setProperty('--p',raw+'%');
+  const st=nearest(raw,s.stops);
+  el.setAttribute('aria-valuetext',st+'%');
+  $('#p-'+s.id).textContent=st+'%';
+  if(val[s.id]!==st){val[s.id]=st;if(cur==='hallway')show(hallSrc());syncPresets();}
+}
+function snap(s,to){
+  cancelAnimationFrame(tw[s.id]);
+  const el=$('#s-'+s.id),from=+el.value,t0=performance.now(),d=reduce?0:220;
+  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-(1-k)**3;paint(s,from+(to-from)*e);if(k<1)tw[s.id]=requestAnimationFrame(step);};
+  tw[s.id]=requestAnimationFrame(step);
+}
+for(const s of SL){
+  const el=$('#s-'+s.id);
+  el.addEventListener('input',()=>{cancelAnimationFrame(tw[s.id]);paint(s,+el.value);});
+  el.addEventListener('change',()=>snap(s,nearest(+el.value,s.stops)));
+  el.addEventListener('keydown',e=>{
+    const i=s.stops.indexOf(val[s.id]);let j=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp')j=Math.min(i+1,s.stops.length-1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown')j=Math.max(i-1,0);
+    if(e.key==='Home')j=0;if(e.key==='End')j=s.stops.length-1;
+    if(j!==null){e.preventDefault();snap(s,s.stops[j]);}
+  });
+  paint(s,0);
+}
+const pbs=$$('[data-p]');
+function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${val.h},${val.r},${val.l}`));}
+const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
+pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
+$('#rst').addEventListener('click',()=>setAll([0,0,0]));
+
+
+/* hallway only */
+let cur='hallway';
+show(hallSrc(),true);
+const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
+(async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
+}
+</script>
+</body>
+</html>
