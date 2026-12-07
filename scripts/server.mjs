@@ -17,7 +17,7 @@ createServer(async (req, res) => {
     if (!file.startsWith(root) || file.includes(`${root}/.`)) { res.writeHead(403).end(); return; }
     const s = await stat(file);
     if (!s.isFile()) throw new Error("not a file");
-    res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { "Content-Type": types[extname(file)] || "application/octet-stream", "Cache-Control": extname(file) === ".html" ? "no-store" : "public, max-age=3600" });
     res.end(await readFile(file));
   } catch { res.writeHead(404).end("Not found"); }
 }).listen(port, host, () => console.log(`serving ${root} on ${host}:${port}`));

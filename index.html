@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="v5">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liminal Spaces Hallway Sliders</title>
 <meta name="claude:search" content="The interactive slider panel for a liminal-spaces prototype: three draggable sliders for human presence, repetition and lighting over an office hallway photo that crossfades to match, with presets, reset and hover descriptions. Made to sit under a Figma header.">
@@ -268,7 +269,7 @@ if(MODE==='icon'){
   addEventListener('blur',()=>hov(false));
   addEventListener('pointerout',e=>{if(!e.relatedTarget)hov(false);});
   abt.addEventListener('click',()=>{send({type:'about'});abt.blur();});
-  onMsg(m=>{if(m.type==='state'){abt.classList.toggle('cur',!!m.about);abt.setAttribute('aria-expanded',!!m.about);}if(m.type==='ping')send({type:'hello',from:'about'});});
+  onMsg(m=>{if(m.type==='state'){if(abt.classList.contains('cur')!==!!m.about)hov(false);abt.classList.toggle('cur',!!m.about);abt.setAttribute('aria-expanded',!!m.about);}if(m.type==='ping')send({type:'hello',from:'about'});});
   send({type:'hello',from:'about'});
 }else{
   onMsg(m=>{
