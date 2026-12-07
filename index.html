@@ -15,23 +15,23 @@
 @font-face{font-family:"Ludd Local";src:url("fonts/Ludd.woff2") format("woff2"),local("Ludd 1.5");font-display:block}
 :root{color-scheme:dark;--red:#f15b41;--grn:#4ded45;--bar:#1c1c1c;--mut:#a9afb4;--str:#797e82;
 --disp:"Ludd Local",sans-serif;--txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif;
---glow:0 0 13px rgba(241,91,65,.7),0 0 5px #f15b41;--ease:cubic-bezier(.2,.7,.2,1)}
+--glow:0 0 13px rgba(241,91,65,.7),0 0 5px #f15b41;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#000;overflow:hidden}
 body{color:#fff;font:400 16px/normal var(--txt)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 p,h1,h2{margin:0;font-weight:400}
-.scr{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}
-.scr.on{opacity:1;visibility:visible;transition:opacity .55s ease}
+.scr{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+.scr.on{opacity:1;visibility:visible;transition:opacity .4s ease}
 .art{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
 .abs{position:absolute;white-space:nowrap}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* wordmark: hover glows and opens up, press squeezes */
 .logo{font:400 48px/normal var(--disp);cursor:pointer;user-select:none;transition:transform .18s var(--ease)}
-.logo b{font-weight:400;color:var(--red);transition:text-shadow .3s ease}
-.logo span{display:inline-block;transition:letter-spacing .35s var(--ease),text-shadow .3s ease}
-.logo:hover b{text-shadow:var(--glow)}
+.logo b{display:inline-block;font-weight:400;color:var(--red);transition:letter-spacing .35s var(--out),text-shadow .3s ease}
+.logo span{display:inline-block;transition:letter-spacing .35s var(--out),text-shadow .3s ease}
+.logo:hover b{letter-spacing:.06em;text-shadow:var(--glow)}
 .logo:hover span{letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.35)}
 .logo:active{transform:scale(.95)}
 .logo.zap b{animation:zap .45s ease}
@@ -59,14 +59,12 @@ p,h1,h2{margin:0;font-weight:400}
 .enter:hover i,.enter:focus-visible i{width:161px}
 .enter:active{font-size:45px;text-shadow:none}
 .enter:active i{width:105px}
-.play .h-lim{animation:limO 4s linear both,limB 4s linear both,limT 4s linear both}
-.play .h-spa span{animation:spa 1.1s var(--ease) both;animation-delay:calc(.55s + var(--i) * .07s)}
-.play .enter{animation:entO 2.2s linear both}
-@keyframes limO{0%{opacity:0}7.5%{opacity:0;animation-timing-function:cubic-bezier(.767,0,.5,1)}25%,100%{opacity:1}}
-@keyframes limB{0%{filter:blur(15px)}7.5%{filter:blur(15px);animation-timing-function:cubic-bezier(.983,0,.164,1)}25%,100%{filter:blur(0)}}
-@keyframes limT{0%{translate:-47px -1.868px;animation-timing-function:cubic-bezier(.991,0,.302,1)}25%,100%{translate:-47px -229px}}
-@keyframes spa{0%{opacity:0;filter:blur(6px);transform:translateX(calc(-28px - var(--i) * 10px))}100%{opacity:1;filter:blur(0);transform:none}}
-@keyframes entO{0%,70%{opacity:0;animation-timing-function:ease-out}100%{opacity:1}}
+.play .h-lim{animation:lim .95s var(--out) .15s both}
+.play .h-spa span{animation:spa .6s var(--out) both;animation-delay:calc(1s + var(--i) * .05s)}
+.play .enter{animation:entO .55s var(--out) 1.55s both}
+@keyframes lim{0%{opacity:0;filter:blur(15px);translate:-47px -1.868px}55%{opacity:1}100%{opacity:1;filter:blur(0);translate:-47px -229px}}
+@keyframes spa{0%{opacity:0;filter:blur(5px);transform:translateX(-22px)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes entO{0%{opacity:0;translate:0 10px}100%{opacity:1;translate:0 0}}
 </style>
 <section class="scr" id="home" aria-label="Title">
   <div class="art" style="background:#000">
@@ -97,7 +95,7 @@ p,h1,h2{margin:0;font-weight:400}
 .lc:active .st{border-width:7px}
 .lc:focus-visible{outline:none}
 .rise{opacity:0}
-.in .rise{animation:rise .8s var(--ease) both;animation-delay:calc(.12s + var(--d,0) * .09s)}
+.in .rise{animation:rise .7s var(--out) both;animation-delay:calc(.08s + var(--d,0) * .06s)}
 .in .ls-line.rise{animation-name:rise,grow}
 @keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -123,9 +121,11 @@ p,h1,h2{margin:0;font-weight:400}
 .bar{position:absolute;left:0;top:0;width:1920px;height:152px;background:var(--bar);z-index:2}
 .vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
 .hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
-.tog{position:absolute;left:1525px;top:53px;width:52px;height:47px;display:grid;place-items:center;color:#fff;transition:color .2s,filter .2s}
+.tog{position:absolute;left:1525px;top:53px;width:52px;height:47px;display:grid;place-items:center;color:#f5f5f5;transition:color .2s,filter .2s,transform .15s}
 .tog:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.7))}
-.tog[aria-pressed=false]{opacity:.55}
+.tog .k{transition:transform .45s var(--out)}
+.tog:hover .k1{transform:translateY(-7px)}.tog:hover .k2{transform:translateY(9px)}.tog:hover .k3{transform:translateY(-6px)}
+.tog:active{transform:scale(.92)}
 .pnum{left:1690px;top:47px;font:400 48px/normal var(--disp)}
 .arr{position:absolute;top:57px;width:42px;height:42px;display:grid;place-items:center;color:#fff;transition:color .2s,filter .2s}
 .arr svg{width:22.24px;height:22.62px}
@@ -164,7 +164,7 @@ p,h1,h2{margin:0;font-weight:400}
     <img class="v" id="imA" alt="">
     <img class="v off" id="imB" alt="">
 
-    <div class="pnl" id="pnl" aria-label="Adjust environment">
+    <div class="pnl off" id="pnl" aria-label="Adjust environment">
       <p class="abs cap" style="left:56px;top:165px">ADJUST ENVIRONMENT</p>
       <div class="hr" style="left:56px;top:197px;width:1443px"></div>
       <div id="sls"></div>
@@ -183,7 +183,7 @@ p,h1,h2{margin:0;font-weight:400}
       <button class="lnk" style="left:1229px;top:57px" data-go="locations">LOCATIONS</button>
       <button class="lnk" style="left:1383px;top:57px" id="about">ABOUT</button>
       <div class="vr" style="left:1502px;top:29px;height:95px"></div>
-      <button class="tog" id="tog" aria-pressed="true" title="Show or hide controls"><svg width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 2v24M17 2v24M28 2v24"/><path d="M1 9h10M12 19h10M23 11h10" stroke-width="3"/></svg></button>
+      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="32" height="27" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
       <div class="vr" style="left:1602px;top:29px;height:95px"></div>
       <button class="arr" style="left:1636px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
       <p class="abs pnum">01 / 02</p>
