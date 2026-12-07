@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liminal Spaces</title>
+<meta name="claude:search" content="An interactive prototype of a liminal-spaces explorer. Drag three sliders (human presence, repetition and lighting) and a full-screen photo of an office hallway changes to match. Dark header bar with a red and white wordmark, presets for normal and liminal, and a reset button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the user's own Figma design, kept faithful: quiet, eerie, precise.
+   IDEA: an environment control desk laid over the space it controls.
+   PICTURE: the hallway photo, full-bleed, crossfading as the sliders move.
+   COLOUR and TYPE: charcoal bar, smoky panel, signal red #f0533a; Jura wordmark, wide-tracked Barlow labels.
+   LAYOUT: header, slider panel, photo behind; sliders stack on narrow screens. */
+:root{color-scheme:dark;--bar:#1c1c1c;--panel:rgba(24,22,18,.72);--ink:#f2f0ea;--dim:#b9b5ab;--red:#f0533a;--line:rgba(255,255,255,.22);--track:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c0c0a;color:var(--ink);font:500 16px/1.4 Barlow,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .38s ease}
+.stage img.off{opacity:0}
+</style>
+<div class="stage" aria-hidden="true">
+  <img id="imA" src="img/0-0-0.webp" alt="">
+  <img id="imB" class="off" alt="">
+</div>
+
+<style>
+.top{position:relative;z-index:2;display:flex;align-items:stretch;justify-content:space-between;gap:16px;background:var(--bar);padding:0 max(3vw,16px);min-height:clamp(64px,7.8vw,150px)}
+.logo{align-self:center;font:400 clamp(22px,2.1vw,40px)/1 Jura,sans-serif;letter-spacing:.02em;white-space:nowrap;margin:0}
+.logo b{font-weight:400;color:var(--red)}
+.nav{display:flex;align-items:stretch}
+.nav a{align-self:center;color:var(--ink);text-decoration:none;font-size:clamp(12px,.85vw,16px);letter-spacing:.22em;padding:12px clamp(10px,1.2vw,22px)}
+.nav a:hover{color:var(--red)}
+.tog{border-inline:1px solid var(--line);margin-block:clamp(10px,1.5vw,28px);padding:0 clamp(14px,1.7vw,32px);display:grid;place-items:center;min-width:44px}
+.tog svg{width:clamp(22px,1.7vw,34px);height:auto}
+.tog[aria-pressed=false] svg{opacity:.5}
+.pager{display:flex;align-items:center;gap:clamp(8px,1vw,18px);padding-inline-start:clamp(14px,2.2vw,42px);font:400 clamp(22px,2.1vw,40px)/1 Jura,sans-serif;white-space:nowrap}
+.pager button{padding:6px;min-width:44px;min-height:44px}
+.pager button[disabled]{opacity:.3;cursor:default}
+@media(max-width:760px){.nav a{display:none}.pager{font-size:20px}}
+@media(max-width:420px){.pager span{display:none}}
+</style>
+<header class="top">
+  <h1 class="logo"><b>LIMINAL</b> SPACES</h1>
+  <nav class="nav">
+    <a href="#">LOCATIONS</a>
+    <a href="#">ABOUT</a>
+    <button class="tog" id="tog" aria-pressed="true" aria-controls="panel" title="Show or hide controls">
+      <svg viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 2v24M17 2v24M28 2v24"/><path d="M1 9h10M12 19h10M23 11h10" stroke-width="3"/></svg>
+    </button>
+    <div class="pager">
+      <button id="prev" aria-label="Previous location" disabled>&lt;</button>
+      <span>01 / 02</span>
+      <button id="next" aria-label="Next location">&gt;</button>
+    </div>
+  </nav>
+</header>
+
+<style>
+.panel{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,2.6vw,52px);background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:clamp(14px,1.3vw,26px) max(3vw,16px) clamp(16px,1.6vw,30px);transition:transform .35s ease,opacity .35s ease}
+.panel.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.cap{font-size:clamp(12px,.85vw,16px);letter-spacing:.2em;color:var(--dim);margin:0 0 clamp(10px,1vw,20px);text-transform:uppercase}
+.sl-wrap .cap{padding-bottom:clamp(10px,1vw,20px);border-bottom:1px solid var(--line);margin-bottom:clamp(14px,1.2vw,22px)}
+.sls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sl{padding-inline:clamp(14px,2.7vw,52px);border-inline-start:1px solid var(--line)}
+.sl:first-child{padding-inline-start:0;border:0}
+.sl:last-child{padding-inline-end:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:.16em}
+.nm{font-size:clamp(15px,1.05vw,20px);font-weight:600}
+.pc{color:var(--red);font-size:clamp(15px,1.05vw,20px);font-variant-numeric:tabular-nums}
+.ends{color:var(--dim);font-size:clamp(14px,1vw,19px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0;background:transparent;cursor:grab;touch-action:none;--p:0%}
+input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--track) var(--p))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),var(--track) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--red);border:0;box-shadow:0 0 0 0 rgba(240,83,58,.35);transition:box-shadow .15s}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:0}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb{box-shadow:0 0 0 7px rgba(240,83,58,.28)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
+.pre{border-inline-start:1px solid var(--line);padding-inline-start:clamp(14px,1.4vw,28px);display:flex;flex-direction:column}
+.pbtns{display:flex;gap:clamp(10px,1vw,18px)}
+.pbtns button{border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 clamp(14px,1.3vw,26px);min-height:44px;letter-spacing:.2em;font-size:clamp(12px,.85vw,16px)}
+.pbtns button:hover,.pbtns button.on{border-color:var(--red);color:var(--red)}
+.rst{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(10px,.9vw,16px);border-top:1px solid var(--line);padding-top:clamp(8px,.8vw,14px);letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);min-height:44px}
+.rst:hover{color:var(--red)}
+@media(max-width:980px){.panel{grid-template-columns:1fr}.pre{border:0;padding:0}.pre .cap{display:none}}
+@media(max-width:700px){.sls{grid-template-columns:1fr;gap:18px}.sl{padding:0;border:0}.panel{max-height:calc(100dvh - 64px);overflow:auto}}
+</style>
+<section class="panel" id="panel" aria-label="Adjust environment">
+  <div class="sl-wrap">
+    <p class="cap">Adjust environment</p>
+    <div class="sls" id="sls"></div>
+  </div>
+  <div class="pre">
+    <p class="cap">Presets</p>
+    <div class="pbtns">
+      <button data-p="100,0,100">NORMAL</button>
+      <button data-p="0,100,0">LIMINAL</button>
+    </div>
+    <button class="rst" id="rst">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>
+      RESET
+    </button>
+  </div>
+</section>
+
+<style>
+.toast{position:fixed;left:50%;bottom:28px;z-index:5;transform:translate(-50%,20px);opacity:0;background:var(--bar);border:1px solid var(--line);padding:12px 20px;letter-spacing:.12em;font-size:14px;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.load{position:fixed;right:16px;bottom:14px;z-index:4;font-size:12px;letter-spacing:.14em;color:var(--dim);transition:opacity .5s}
+</style>
+<div class="toast" id="toast" role="status"></div>
+<div class="load" id="load"></div>
+
+<script>
+{
+const SL=[
+  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100]},
+  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100]},
+  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100]}
+];
+const $=s=>document.querySelector(s);
+const box=$('#sls');
+box.innerHTML=SL.map(s=>`<div class="sl">
+  <div class="row"><span class="nm" id="n-${s.id}">${s.name}</span><span class="pc" id="p-${s.id}">0%</span></div>
+  <input type="range" id="s-${s.id}" min="0" max="100" step="0.1" value="0" aria-labelledby="n-${s.id}">
+  <div class="row ends"><span>${s.lo}</span><span>${s.hi}</span></div></div>`).join('');
+
+const nearest=(v,stops)=>stops.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+const val={h:0,r:0,l:0};
+const tw={};
+const key=()=>`${val.h}-${val.r}-${val.l}`;
+
+// image cache + crossfade
+const cache={};
+const load=k=>cache[k]||(cache[k]=new Promise(res=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>res(i.src));i.onerror=()=>res(null);i.src=`img/${k}.webp`;}));
+let front=$('#imA'),back=$('#imB'),shown='0-0-0',want='0-0-0';
+function show(k){
+  want=k;
+  load(k).then(src=>{
+    if(!src||want!==k||shown===k)return;
+    back.src=src;back.classList.remove('off');front.classList.add('off');
+    [front,back]=[back,front];shown=k;
+  });
+}
+
+function paint(s,raw){
+  const el=$('#s-'+s.id);el.value=raw;el.style.setProperty('--p',raw+'%');
+  const st=nearest(raw,s.stops);
+  el.setAttribute('aria-valuetext',st+'%');
+  $('#p-'+s.id).textContent=st+'%';
+  if(val[s.id]!==st){val[s.id]=st;show(key());syncPresets();}
+}
+function snap(s,to){
+  cancelAnimationFrame(tw[s.id]);
+  const el=$('#s-'+s.id),from=+el.value,t0=performance.now(),d=reduce?0:220;
+  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-(1-k)**3;paint(s,from+(to-from)*e);if(k<1)tw[s.id]=requestAnimationFrame(step);};
+  tw[s.id]=requestAnimationFrame(step);
+}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+for(const s of SL){
+  const el=$('#s-'+s.id);
+  el.addEventListener('input',()=>{cancelAnimationFrame(tw[s.id]);paint(s,+el.value);});
+  el.addEventListener('change',()=>snap(s,nearest(+el.value,s.stops)));
+  el.addEventListener('keydown',e=>{
+    const i=s.stops.indexOf(val[s.id]);let j=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowUp')j=Math.min(i+1,s.stops.length-1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowDown')j=Math.max(i-1,0);
+    if(e.key==='Home')j=0;if(e.key==='End')j=s.stops.length-1;
+    if(j!==null){e.preventDefault();snap(s,s.stops[j]);}
+  });
+  paint(s,0);
+}
+
+const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
+const pbs=[...document.querySelectorAll('[data-p]')];
+function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${val.h},${val.r},${val.l}`));}
+pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
+$('#rst').addEventListener('click',()=>setAll([0,0,0]));
+
+const panel=$('#panel'),tog=$('#tog');
+tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);panel.classList.toggle('hide',!on);});
+
+const toast=$('#toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200);}
+$('#next').addEventListener('click',()=>say('Suburban is coming soon'));
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();say(a.textContent.trim()+' is not built yet');}));
+
+// preload every combination, nearest first, with real progress
+const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`${h}-${r}-${l}`);
+const lb=$('#load');let done=0;
+(async()=>{
+  for(let i=0;i<keys.length;i+=4){
+    await Promise.all(keys.slice(i,i+4).map(k=>load(k).then(()=>{done++;lb.textContent=`LOADING ${done} / ${keys.length}`;})));
+  }
+  lb.style.opacity=0;
+})();
+}
+</script>
+</body>
+</html>
