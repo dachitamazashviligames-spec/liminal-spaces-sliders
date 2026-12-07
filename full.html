@@ -14,7 +14,7 @@
    PICTURE: full-bleed renders of each place; the hallway crossfades as the sliders move.
    COLOUR and TYPE: charcoal, smoky panels, signal red #f0533a; Ludd for display, Bahnschrift for text.
    LAYOUT: four screens (title, locations, hallway, suburban) switched by hash; sliders stack on narrow screens. */
-@font-face{font-family:"Ludd Local";src:local("Ludd"),local("Ludd Regular"),local("Ludd-Regular"),url("fonts/Ludd.woff2") format("woff2"),url("fonts/Ludd.otf") format("opentype"),url("fonts/Ludd.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Ludd Local";src:url("fonts/Ludd.woff2") format("woff2"),local("Ludd 1.5"),local("Ludd");font-display:swap}
 :root{color-scheme:dark;--bar:#1c1c1c;--panel:rgba(24,22,18,.72);--ink:#f2f0ea;--dim:#b9b5ab;--red:#f0533a;--line:rgba(255,255,255,.22);--track:rgba(255,255,255,.16);
 --disp:"Ludd Local","Ludd",Jura,sans-serif;--txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -50,18 +50,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ============ SHARED HEADER (locations / places) ============ -->
 <style>
-.logo{font:400 clamp(22px,2.1vw,40px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;margin:0;cursor:pointer}
+.logo{font:400 clamp(22px,2.5vw,48px)/1 var(--disp);letter-spacing:.02em;white-space:nowrap;margin:0;cursor:pointer}
 .logo b{font-weight:400;color:var(--red)}
 .top{position:relative;z-index:2;display:flex;align-items:stretch;justify-content:space-between;gap:16px;background:var(--bar);padding:0 max(3vw,16px);min-height:clamp(64px,7.8vw,150px)}
 .top .logo{align-self:center}
 .nav{display:flex;align-items:stretch}
-.nav a{align-self:center;color:var(--ink);text-decoration:none;font-size:clamp(12px,.85vw,16px);font-weight:600;letter-spacing:.22em;padding:12px clamp(10px,1.2vw,22px)}
+.nav a{align-self:center;color:var(--ink);text-decoration:none;font-size:clamp(12px,.85vw,16px);font-weight:400;letter-spacing:.2em;padding:12px clamp(10px,1.2vw,22px)}
 .nav a:hover,.nav a.cur{color:var(--red)}
 .tog{border-inline:1px solid var(--line);margin-block:clamp(10px,1.5vw,28px);padding:0 clamp(14px,1.7vw,32px);display:grid;place-items:center;min-width:44px}
 .tog svg{width:clamp(22px,1.7vw,34px);height:auto}
 .tog[aria-pressed=false] svg{opacity:.5}
 .tog[hidden]{display:grid;visibility:hidden}
-.pager{display:flex;align-items:center;gap:clamp(8px,1vw,18px);padding-inline-start:clamp(14px,2.2vw,42px);font:400 clamp(22px,2.1vw,40px)/1 var(--disp);white-space:nowrap}
+.pager{display:flex;align-items:center;gap:clamp(8px,1vw,18px);padding-inline-start:clamp(14px,2.2vw,42px);font:400 clamp(22px,2.5vw,48px)/1 var(--disp);white-space:nowrap}
 .pager button{padding:6px;min-width:44px;min-height:44px;font-family:var(--disp)}
 .pager button[disabled]{opacity:.3;cursor:default}
 @media(max-width:760px){.nav a{display:none}.pager{font-size:20px}}
@@ -116,8 +116,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sl{padding-inline:clamp(14px,2.7vw,52px);border-inline-start:1px solid var(--line)}
 .sl:first-child{padding-inline-start:0;border:0}
 .sl:last-child{padding-inline-end:0}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:.16em}
-.nm{font-size:clamp(15px,1.05vw,20px);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;letter-spacing:.2em}
+.nm{font-size:clamp(15px,1.05vw,20px);font-weight:400;letter-spacing:.2em}
 .pc{color:var(--red);font-size:clamp(15px,1.05vw,20px);font-variant-numeric:tabular-nums}
 .ends{color:var(--dim);font-size:clamp(14px,1vw,19px)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0;background:transparent;cursor:grab;touch-action:none;--p:0%}
@@ -131,9 +131,9 @@ input[type=range]:focus-visible{outline:none}
 input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
 .pre{border-inline-start:1px solid var(--line);padding-inline-start:clamp(14px,1.4vw,28px);display:flex;flex-direction:column}
 .pbtns{display:flex;gap:clamp(10px,1vw,18px)}
-.pbtns button{border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 clamp(14px,1.3vw,26px);min-height:44px;letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:600}
+.pbtns button{border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:0 clamp(14px,1.3vw,26px);min-height:44px;letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:400}
 .pbtns button:hover,.pbtns button.on{border-color:var(--red);color:var(--red)}
-.rst{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(10px,.9vw,16px);border-top:1px solid var(--line);padding-top:clamp(8px,.8vw,14px);letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:600;min-height:44px}
+.rst{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(10px,.9vw,16px);border-top:1px solid var(--line);padding-top:clamp(8px,.8vw,14px);letter-spacing:.2em;font-size:clamp(12px,.85vw,16px);font-weight:400;min-height:44px}
 .rst:hover{color:var(--red)}
 @media(max-width:980px){.panel{grid-template-columns:1fr}.pre{border:0;padding:0}.pre .cap{display:none}}
 @media(max-width:700px){.sls{grid-template-columns:1fr;gap:18px}.sl{padding:0;border:0}.panel{max-height:calc(100dvh - 64px);overflow:auto}}
