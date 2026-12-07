@@ -3,302 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liminal Spaces</title>
-<meta name="claude:search" content="An interactive prototype for a liminal-spaces explorer. An animated title screen leads to a location picker with an office hallway and a suburban street; in the hallway, three draggable sliders for human presence, repetition and lighting change the full-screen photo. Dark header bar, red and white wordmark, glowing hover states, presets and reset.">
+<title>Liminal Spaces Hallway Sliders</title>
+<meta name="claude:search" content="The interactive slider panel for a liminal-spaces prototype: three draggable sliders for human presence, repetition and lighting over an office hallway photo that crossfades to match, with presets, reset and hover descriptions. Made to sit under a Figma header.">
 <link rel="stylesheet" href="https://use.typekit.net/ovl8ilb.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* Built from the Figma file "Liminal Spaces": every screen is a 1920x1080 artboard scaled to fit the window.
-   Colours: red #f15b41, bar #1c1c1c, panel rgba(28,28,28,.9), muted text #a9afb4, stroke #797e82, suburban accent #4ded45.
-   Type: Ludd 1.5 for display, Bahnschrift for text. */
+/* Code layer for the Figma file: everything below the 152px Figma header bar.
+   Artboard is 1920x928 (1080 - 152); coordinates follow the Figma Header component (Slider_On) minus 152. */
 @font-face{font-family:"Ludd Local";src:url("fonts/Ludd.woff2") format("woff2"),local("Ludd 1.5");font-display:block}
-:root{color-scheme:dark;--red:#f15b41;--grn:#4ded45;--bar:#1c1c1c;--mut:#a9afb4;--str:#797e82;
---disp:"Ludd Local",sans-serif;--txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif;
---glow:0 0 13px rgba(241,91,65,.7),0 0 5px #f15b41;--ease:cubic-bezier(.2,.7,.2,1);--out:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--red:#f15b41;--mut:#a9afb4;--str:#797e82;
+--txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif;
+--glow:0 0 13px rgba(241,91,65,.7),0 0 5px #f15b41;--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#000;overflow:hidden}
 body{color:#fff;font:400 16px/normal var(--txt)}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-p,h1,h2{margin:0;font-weight:400}
-.scr{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
-.scr.on{opacity:1;visibility:visible;transition:opacity .4s ease}
-.art{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
+p{margin:0}
+.art{position:absolute;left:50%;top:50%;width:1920px;height:928px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden}
 .abs{position:absolute;white-space:nowrap}
-.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* wordmark: hover glows and opens up, press squeezes */
-.logo{font:400 48px/normal var(--disp);cursor:pointer;user-select:none;transition:transform .18s var(--ease)}
-.logo b{display:inline-block;font-weight:400;color:var(--red);transition:letter-spacing .35s var(--out),text-shadow .3s ease}
-.logo span{display:inline-block;transition:letter-spacing .35s var(--out),text-shadow .3s ease}
-.logo:hover b{letter-spacing:.06em;text-shadow:var(--glow)}
-.logo:hover span{letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.35)}
-.logo:active{transform:scale(.95)}
-.logo.zap b{animation:zap .45s ease}
-@keyframes zap{0%{text-shadow:0 0 0 transparent}35%{text-shadow:0 0 22px rgba(241,91,65,1),0 0 6px #fff}100%{text-shadow:var(--glow)}}
-/* link with underline (LOCATIONS, ABOUT) */
-.lnk{position:absolute;padding:10px;font-size:16px;letter-spacing:3.2px;color:#fff;transition:color .2s,text-shadow .2s}
-.lnk::after{content:"";position:absolute;left:50%;top:31px;height:2px;width:0;background:var(--red);translate:-50% 0;transition:width .3s var(--ease)}
-.lnk:hover{color:var(--red);text-shadow:var(--glow)}
-.lnk:hover::after{width:calc(100% - 20px)}
-.lnk:active{text-shadow:none}
-.lnk:active::after{width:calc(100% - 36px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<!-- ================= HOMEPAGE ================= -->
-<style>
-.h-lim{left:620px;top:657px;font:400 128px/normal var(--disp);color:var(--red);translate:-47px -229px}
-.h-spa{left:993px;top:428px;display:flex;font:400 128px/normal var(--disp)}
-.h-spa span{display:inline-block}
-.enter{position:absolute;left:875px;top:582px;width:169px;height:78px;display:grid;place-items:center;font:300 48px/1 var(--txt);color:#fff;transition:font-size .25s var(--ease),color .2s,text-shadow .25s}
-.enter i{position:absolute;left:50%;top:63px;height:2px;width:0;background:var(--red);translate:-50% 0;transition:width .35s var(--ease)}
-.enter:hover,.enter:focus-visible{font-size:52px;color:var(--red);text-shadow:var(--glow);outline:none}
-.enter:hover i,.enter:focus-visible i{width:161px}
-.enter:active{font-size:45px;text-shadow:none}
-.enter:active i{width:105px}
-.play .h-lim{animation:lim .95s var(--out) .15s both}
-.play .h-spa span{animation:spa .6s var(--out) both;animation-delay:calc(.72s + var(--i) * .05s)}
-.play .enter{animation:entO .55s var(--out) 1.3s both}
-@keyframes lim{0%{opacity:0;filter:blur(15px);translate:-47px -1.868px}55%{opacity:1}100%{opacity:1;filter:blur(0);translate:-47px -229px}}
-@keyframes spa{0%{opacity:0;filter:blur(5px);transform:translateX(-22px)}100%{opacity:1;filter:blur(0);transform:none}}
-@keyframes entO{0%{opacity:0;translate:0 10px}100%{opacity:1;translate:0 0}}
-</style>
-<section class="scr" id="home" aria-label="Title">
-  <div class="art" style="background:#000">
-    <p class="abs h-lim">LIMINAL</p>
-    <h1 class="abs h-spa" aria-label="Liminal Spaces"><span style="--i:0">S</span><span style="--i:1">P</span><span style="--i:2">A</span><span style="--i:3">C</span><span style="--i:4">E</span><span style="--i:5">S</span></h1>
-    <button class="enter" data-go="locations">ENTER<i></i></button>
-  </div>
-</section>
-
-<!-- ================= LOCATION SELECT ================= -->
-<style>
-.ls-dim{position:absolute;inset:0;background:rgba(28,28,28,.9)}
-.ls-eye{left:107px;top:169px;font-size:16px;letter-spacing:3.2px;color:var(--mut)}
-.ls-h{left:107px;top:183px;font:400 64px/normal var(--disp);letter-spacing:12.8px}
-.ls-line{position:absolute;left:108px;top:286px;width:77px;height:5px;background:var(--red);transform-origin:0 50%}
-.ls-sub{left:107px;top:302px;font-size:20px;line-height:26px;letter-spacing:4px;color:var(--mut)}
-.lc{position:absolute;top:404px;width:815px;height:575px;overflow:hidden;background:#000;text-align:left;--hc:var(--red)}
-.lc.sub{--hc:var(--grn)}
-.lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.lc .bd{position:absolute;left:0;top:522px;width:815px;height:53px;background:rgba(0,0,0,.6)}
-.lc .n,.lc .t{position:absolute;top:537px;font-size:20px;line-height:26px;letter-spacing:4px;white-space:nowrap}
-.lc .n{left:20px;color:var(--str);transition:color .25s}
-.lc .t{left:59px;color:var(--mut)}
-.lc .st{position:absolute;inset:0;border:5px solid var(--str);transition:border-color .25s,border-width .15s}
-.lc:hover img,.lc:focus-visible img{transform:scale(1.08)}
-.lc:hover .st,.lc:focus-visible .st{border-color:var(--hc)}
-.lc:hover .n,.lc:focus-visible .n{color:var(--hc)}
-.lc:active .st{border-width:7px}
-.lc:focus-visible{outline:none}
-.rise{opacity:0}
-.in .rise{animation:rise .7s var(--out) both;animation-delay:calc(.08s + var(--d,0) * .06s)}
-.in .ls-line.rise{animation-name:rise,grow}
-@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-</style>
-<section class="scr" id="locations" aria-label="Select a location">
-  <div class="art">
-    <img class="bg" src="img/select-bg.webp" alt="">
-    <div class="ls-dim"></div>
-    <p class="abs logo" style="left:56px;top:47px" data-go="home"><b>LIMINAL</b> <span>SPACES</span></p>
-    <p class="abs ls-eye rise" style="--d:0">LOCATIONS</p>
-    <h2 class="abs ls-h rise" style="--d:1">Select a Location</h2>
-    <div class="ls-line rise" style="--d:2"></div>
-    <p class="abs ls-sub rise" style="--d:3">EXPLORE DIFFERENT ENVIRONMENTS.<br>DISCOVER THE UNFAMILIAR WITHIN THE FAMILIAR.</p>
-    <button class="lc rise" style="left:108px;--d:4" data-go="hallway"><img src="img/card-hallway.webp" alt=""><span class="bd"></span><span class="n">01</span><span class="t">OFFICE HALLWAY</span><span class="st"></span></button>
-    <button class="lc sub rise" style="left:1000px;--d:5" data-go="suburban"><img src="img/card-suburban.webp" alt=""><span class="bd"></span><span class="n">02</span><span class="t">SUBURBAN STREET</span><span class="st"></span></button>
-  </div>
-</section>
-
-<!-- ================= HALLWAY (header + panel matched to the Illustrator layout) ================= -->
-<style>
-.hw img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .38s ease}
-.hw img.v.off{opacity:0}
-.bar{position:absolute;left:0;top:0;width:1920px;height:100px;background:var(--bar);z-index:7}
-.mid{position:absolute;top:50px;translate:0 -50%}
-.vr{position:absolute;width:1px;background:rgba(169,175,180,.4)}
-.hr{position:absolute;height:1px;background:rgba(169,175,180,.4)}
-.bar .logo{font-size:34px;letter-spacing:.17em}
-.bar .logo b,.bar .logo span{letter-spacing:.17em}
-.bar .logo:hover b,.bar .logo:hover span{letter-spacing:.24em}
-.bar .lnk{top:50px;translate:0 -50%}
-.bar .lnk::after{top:34px}
-.lnk.cur{color:var(--red)}
-.tog{position:absolute;left:1511px;top:50px;translate:0 -50%;width:52px;height:44px;display:grid;place-items:center;color:#f5f5f5;transition:color .25s,filter .25s,transform .15s}
-.tog .k{transition:transform .45s var(--out)}
-.tog:hover{filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
-.tog:hover .k1{transform:translateY(-7px)}.tog:hover .k2{transform:translateY(9px)}.tog:hover .k3{transform:translateY(-6px)}
-.tog:hover{color:var(--red)}
-.tog:active{transform:scale(.92)}
-.pnum{right:105px;top:50px;translate:0 -50%;font:400 30px/1 var(--disp);letter-spacing:.22em;margin-right:-.22em}
-.arr{position:absolute;top:50px;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;color:#fff;transition:color .2s,filter .2s}
-.arr svg{width:25px;height:25.4px}
-.arr:hover{color:var(--red);filter:drop-shadow(0 0 5px #f15b41) drop-shadow(0 0 10px rgba(241,91,65,.6))}
-.arr:active{filter:none}
-.arr[disabled]{opacity:.3;cursor:default;color:#fff;filter:none}
-.pnl{position:absolute;left:0;top:0;width:1920px;height:319px;background:rgba(28,28,28,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2;transition:transform .5s var(--out)}
-.pnl.off{transform:translateY(-219px)}
+img.v{position:absolute;left:0;top:-152px;width:1920px;height:1080px;object-fit:cover;transition:opacity .38s ease}
+img.v.off{opacity:0}
+.pnl{position:absolute;left:0;top:0;width:1920px;height:181px;background:rgba(28,28,28,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
+.hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
 .cap{font-size:16px;letter-spacing:3.2px;color:var(--mut)}
-.sl{position:absolute;top:194px;width:412px;height:100px}
-.sl .nm,.sl .pc,.sl .lo,.sl .hi{position:absolute;font-size:19px;letter-spacing:3.8px;white-space:nowrap}
+.sl{position:absolute;width:411px;height:91px}
+.sl .nm,.sl .pc,.sl .lo,.sl .hi{position:absolute;font-size:20px;letter-spacing:4px;white-space:nowrap}
 .sl .nm{left:0;top:0;display:flex;align-items:center;gap:6px}
-.sl .pc{right:0;top:0;color:var(--red);font-variant-numeric:tabular-nums}
-.sl .lo{left:0;top:66px;color:var(--mut)}
-.sl .hi{right:0;top:66px;color:var(--mut)}
+.sl .pc{right:1px;top:0;color:var(--red);font-variant-numeric:tabular-nums}
+.sl .lo{left:0;top:67px;color:var(--mut)}
+.sl .hi{right:1px;top:67px;color:var(--mut)}
 .inf{position:relative;width:22px;height:22px;display:grid;place-items:center;color:var(--mut);cursor:default;transition:color .2s}
 .inf svg{width:18px;height:18px}
 .inf:hover{color:#fff}
 .tip{position:absolute;left:-14px;top:36px;width:300px;padding:15px 18px;background:rgba(28,28,28,.96);border:1px solid rgba(169,175,180,.35);border-radius:8px;font-size:15px;line-height:1.45;letter-spacing:.2px;color:#ececec;white-space:normal;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;visibility:hidden;translate:0 8px;scale:.97;transform-origin:22px 0;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out),visibility 0s linear .25s;pointer-events:none;z-index:5}
-.tip::before{content:"";position:absolute;left:14px;top:-12px;width:0;height:0;border-left:0 solid transparent;border-right:16px solid transparent;border-bottom:12px solid rgba(169,175,180,.35)}
-.tip::after{content:"";position:absolute;left:15px;top:-10px;width:0;height:0;border-right:14px solid transparent;border-bottom:11px solid rgba(28,28,28,.96)}
+.tip::before{content:"";position:absolute;left:14px;top:-12px;border-right:16px solid transparent;border-bottom:12px solid rgba(169,175,180,.35)}
+.tip::after{content:"";position:absolute;left:15px;top:-10px;border-right:14px solid transparent;border-bottom:11px solid rgba(28,28,28,.96)}
 .inf:hover .tip{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out)}
-.sl input{position:absolute;left:-10px;top:26px;width:432px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
+.sl input{position:absolute;left:-10px;top:26px;width:431px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
 .sl input:active{cursor:grabbing}
-.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.3) var(--p))}
-.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.3) var(--p))}
+.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
+.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--red);border:0;transition:box-shadow .2s}
 .sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:0}
 .sl input:hover::-webkit-slider-thumb,.sl input:active::-webkit-slider-thumb{box-shadow:var(--glow)}
 .sl input:focus-visible{outline:none}
 .sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
-.pb{position:absolute;top:168px;width:132px;height:56px;border:1px solid var(--str);border-radius:3px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,background-color .25s,text-shadow .2s}
+.pb{position:absolute;top:49px;width:132px;height:47px;border:1px solid var(--str);border-radius:7px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,text-shadow .2s}
 .pb:hover,.pb.on{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
 .pb:active{transform:scale(.97)}
-.rst{position:absolute;left:1579px;top:258px;width:281px;height:44px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
+.rst{position:absolute;left:1659px;top:117px;height:40px;display:flex;align-items:center;gap:15px;padding:0 10px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
 .rst:hover{color:var(--red);text-shadow:var(--glow)}
 .rst svg{transition:transform .5s var(--out)}
 .rst:hover svg{transform:rotate(-200deg)}
-.toast{position:fixed;left:50%;bottom:28px;z-index:9;transform:translate(-50%,20px);opacity:0;background:var(--bar);border:1px solid rgba(169,175,180,.4);padding:12px 20px;letter-spacing:.12em;font-size:14px;transition:.3s;pointer-events:none}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<section class="scr" id="hallway" aria-label="Office hallway">
-  <div class="art hw">
-    <img class="v" id="imA" alt="">
-    <img class="v off" id="imB" alt="">
-
-    <div class="pnl off" id="pnl" aria-label="Adjust environment">
-      <p class="abs cap" style="left:61px;top:128px">ADJUST ENVIRONMENT</p>
-      <div class="hr" style="left:61px;top:169px;width:1436px"></div>
-      <div id="sls"></div>
-      <div class="vr" style="left:525px;top:197px;height:97px"></div>
-      <div class="vr" style="left:1037px;top:197px;height:97px"></div>
-      <div class="vr" style="left:1538px;top:126px;height:168px"></div>
-      <p class="abs cap" style="left:1579px;top:128px">PRESETS</p>
-      <button class="pb" style="left:1579px" data-p="100,0,50">NORMAL</button>
-      <button class="pb" style="left:1728px" data-p="0,100,0">LIMINAL</button>
-      <div class="hr" style="left:1579px;top:245px;width:281px"></div>
-      <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
-    </div>
-
-    <header class="bar">
-      <p class="abs logo mid" style="left:61px" data-go="home"><b>LIMINAL</b> <span>SPACES</span></p>
-      <button class="lnk" style="left:1184px" data-go="locations">LOCATIONS</button>
-      <button class="lnk" style="left:1349px" id="about" aria-haspopup="dialog">ABOUT</button>
-      <div class="vr" style="left:1466px;top:20px;height:62px"></div>
-      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="32" height="27" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
-      <div class="vr" style="left:1606px;top:20px;height:62px"></div>
-      <button class="arr" style="left:1640px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
-      <p class="abs pnum">01 / 02</p>
-      <button class="arr" style="left:1827px" id="next" aria-label="Next location"><svg viewBox="0 0 23 23" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
-    </header>
-
-    <!-- ABOUT popup: grid layout on an 8px spacing scale -->
-    <style>
-    .ab-wrap{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-    .ab-wrap.on{opacity:1;visibility:visible;transition:opacity .35s ease}
-    .ab{position:absolute;left:50%;top:590px;width:1344px;transform:translate(-50%,-50%);padding:48px 64px 64px;background:rgba(28,28,28,.97);border-radius:24px;box-shadow:0 32px 80px rgba(0,0,0,.55);opacity:0;translate:0 24px;scale:.97;transition:opacity .35s var(--out),translate .5s var(--out),scale .5s var(--out)}
-    .ab-wrap.on .ab{opacity:1;translate:0 0;scale:1}
-    .ab h3,.ab h2,.ab p{margin:0;font-weight:400}
-    .ab .h{font-size:22px;line-height:1;letter-spacing:.12em;padding-bottom:16px;border-bottom:1px solid rgba(169,175,180,.4)}
-    .ab .h.top{margin-bottom:40px}
-    .ab .cols{display:grid;grid-template-columns:416px 1px minmax(0,1fr);column-gap:56px}
-    .ab .div{background:rgba(169,175,180,.4)}
-    .ab .big{font:400 40px/1.08 var(--disp);letter-spacing:.16em;margin-bottom:24px}
-    .ab .big b{font-weight:400;color:var(--red)}
-    .ab .tx{font-size:16px;line-height:1.5;font-weight:300;color:#e6e6e6}
-    .ab .tx+.tx{margin-top:16px}
-    .ab .sub{font-size:22px;line-height:1;letter-spacing:.12em;margin:40px 0 16px}
-    .ab .h.sec{margin-bottom:24px}
-    .ab .h.sec2{margin:48px 0 24px}
-    .ab .stages{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);column-gap:24px}
-    .ab .num{font:400 36px/1 var(--disp);letter-spacing:.2em;margin-bottom:16px}
-    .ab .ttl{font-size:19px;line-height:1.2;font-weight:600;letter-spacing:.03em;color:var(--red);margin-bottom:8px}
-    .ab .ar{width:24px;height:24px;color:#fff;margin-top:52px}
-    .ab .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-    .ab .it{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:start;padding:4px 24px}
-    .ab .it:first-child{padding-left:0}
-    .ab .it+.it{border-left:1px solid rgba(169,175,180,.4)}
-    .ab .ic{width:40px;height:40px;display:grid;place-items:center;color:#fff}
-    .ab .ic svg{height:34px;width:auto;max-width:40px}
-    .ab .q{opacity:0}
-    .ab-wrap.on .q{animation:rise .6s var(--out) both;animation-delay:calc(.15s + var(--d,0) * .05s)}
-    </style>
-    <div class="ab-wrap" id="abw">
-      <div class="ab" role="dialog" aria-modal="true" aria-labelledby="ab-title">
-        <h3 class="h top q" id="ab-title">ABOUT</h3>
-        <div class="cols">
-          <div>
-            <h2 class="big q" style="--d:1">WHAT ARE<br><b>LIMINAL</b> SPACES?</h2>
-            <p class="tx q" style="--d:2">The term liminal comes from the Latin limen, meaning threshold. It originally described a transitional state between two stages of life or social identity.</p>
-            <p class="tx q" style="--d:3">Today, it is also used to describe physical environments that feel familiar yet unusually empty, ambiguous, or disconnected from their expected purpose.</p>
-            <h3 class="sub q" style="--d:4">ABOUT THIS PROJECT</h3>
-            <p class="tx q" style="--d:5">Liminal Spaces is an interactive exploration of how ordinary environments can feel unfamiliar. Adjust elements such as human presence, repetition, and lighting to see how each change affects the atmosphere of a space.</p>
-          </div>
-          <div class="div q" style="--d:2"></div>
-          <div>
-            <h3 class="h sec q" style="--d:2">THREE STAGES OF TRANSITION</h3>
-            <div class="stages">
-              <div class="q" style="--d:3"><p class="num">01</p><p class="ttl">SEPARATION</p><p class="tx">Leaving a familiar state or identity.</p></div>
-              <svg class="ar q" style="--d:4" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
-              <div class="q" style="--d:5"><p class="num">02</p><p class="ttl">LIMINALITY</p><p class="tx">Existing between an old state and a new one.</p></div>
-              <svg class="ar q" style="--d:6" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
-              <div class="q" style="--d:7"><p class="num">03</p><p class="ttl">INCORPORATION</p><p class="tx">Entering a new state or identity.</p></div>
-            </div>
-            <h3 class="h sec2 q" style="--d:6">WHY SPACES FEEL LIMINAL</h3>
-            <div class="why">
-              <div class="it q" style="--d:7"><span class="ic"><svg viewBox="0 0 34.85 39.4" fill="currentColor"><path d="M31.38,30.75l-7.01-2.86c-1.17-.54-1.91-1.71-1.91-2.99v-1.03c0-.49.08-.98.24-1.44,0,0,4.4-5.88,4.4-11.3,0-6.77-4.33-11.13-9.68-11.13S7.74,4.36,7.74,11.13c0,5.42,4.41,11.3,4.41,11.3.16.46.24.95.24,1.44v1.03c0,1.28-.75,2.45-1.92,2.99l-7,2.86c-1.63.75-2.79,2.25-3.11,4.01l-.36,4.64h34.85l-.36-4.64C34.17,33,33.01,31.5,31.38,30.75Z"/></svg></span><div><p class="ttl">ABSENCE</p><p class="tx">A lack of people or activity.</p></div></div>
-              <div class="it q" style="--d:8"><span class="ic"><svg viewBox="0 0 39.4 41.42" fill="currentColor"><polygon points="39.4 30.47 19.7 41.42 0 30.47 7.88 26.1 19.7 32.66 31.52 26.1 39.4 30.47"/><polygon points="39.4 10.94 31.52 15.32 29.56 16.41 19.7 21.89 9.84 16.41 7.88 15.32 0 10.94 19.7 0 39.4 10.94"/><polygon points="39.4 20.79 29.85 26.1 19.7 31.74 9.55 26.1 0 20.79 7.88 16.41 19.7 22.98 31.52 16.41 39.4 20.79"/></svg></span><div><p class="ttl">REPETITION</p><p class="tx">Recurring architectural patterns.</p></div></div>
-              <div class="it q" style="--d:9"><span class="ic"><svg viewBox="0 0 20.84 34.13" fill="currentColor"><path d="M14.24,32.26h.01c-.07-.22-.28-.36-.51-.36h-6.76c-.16,0-.32.07-.42.21-.18.23-.13.57.1.75,2.18,1.69,5.23,1.69,7.41,0C14.25,32.71,14.32,32.47,14.24,32.26ZM14.62,28.32H6.23c-.6,0-1.08.48-1.08,1.08s.48,1.07,1.08,1.07h8.39c.59,0,1.08-.48,1.07-1.07C15.69,28.8,15.21,28.32,14.62,28.32ZM15.41,22.89v2.06c0,.4-.33.73-.73.73H6.17c-.4,0-.73-.33-.73-.73v-2.06c0-3.31-5.44-6.12-5.44-12.47S5.3-.6,11.56.06c5.65.6,9.83,5.87,9.22,11.52C20.18,17.13,15.41,19.79,15.41,22.89Z"/></svg></span><div><p class="ttl">LIGHTING</p><p class="tx">Unusual or uniform lighting that feels artificial.</p></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+</head>
+<body>
+<div class="art">
+  <img class="v" id="imA" alt="">
+  <img class="v off" id="imB" alt="">
+  <div class="pnl" aria-label="Adjust environment">
+    <p class="abs cap" style="left:56px;top:13px">ADJUST ENVIRONMENT</p>
+    <div class="hr" style="left:56px;top:45px;width:1443px"></div>
+    <div id="sls"></div>
+    <div class="vr" style="left:519px;top:67px;height:90px"></div>
+    <div class="vr" style="left:1036px;top:67px;height:90px"></div>
+    <div class="vr" style="left:1552px;top:17px;height:136px"></div>
+    <p class="abs cap" style="left:1578px;top:13px">PRESETS</p>
+    <button class="pb" style="left:1578px" data-p="100,0,50">NORMAL</button>
+    <button class="pb" style="left:1728px" data-p="0,100,0">LIMINAL</button>
+    <div class="hr" style="left:1578px;top:113px;width:282px"></div>
+    <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
   </div>
-</section>
-
-<!-- ================= SUBURBAN (image only, as in Figma; Esc or Back returns) ================= -->
-<section class="scr" id="suburban" aria-label="Suburban street">
-  <div class="art"><img class="bg" src="img/suburban.webp" alt="Suburban street"></div>
-</section>
-
-<div class="toast" id="toast" role="status"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="arrow" fill="currentColor"><path d="M22.0602 0.97L21.6202 0C18.9402 1.25333 16.6135 2.34 14.6402 3.26C14.4402 3.35 14.2502 3.51 14.0902 3.68C13.9302 3.87 13.8102 4.07 13.7402 4.3C13.6702 4.53 13.6302 4.76 13.6502 5.01C13.6502 5.26 13.7002 5.48 13.7902 5.68L14.2502 6.64L21.1802 3.41C21.4102 3.31 21.6102 3.16 21.7702 2.97C21.9302 2.77 22.0502 2.56 22.1302 2.33C22.2102 2.11 22.2502 1.87 22.2302 1.63C22.2102 1.38 22.1602 1.16 22.0602 0.97Z"/><path d="M11.21 15.16C11.28 15.39 11.32 15.64 11.3 15.87C11.3 16.12 11.24 16.35 11.15 16.55L10.7 17.52C8.34667 16.42 6.23333 15.4333 4.36 14.56C2.38 13.63 1.28 13.12 1.05 13.02C0.72 12.89 0.47 12.67 0.29 12.36C0.11 12.05 0.02 11.71 0 11.34V11.28C0.02 10.91 0.11 10.57 0.29 10.26C0.47 9.95001 0.72 9.73001 1.05 9.60001C1.28 9.50001 2.38 8.99001 4.36 8.06001C6.24 7.19334 8.35333 6.20667 10.7 5.10001L11.15 6.07001C11.24 6.27001 11.3 6.50001 11.3 6.75001C11.32 6.98001 11.28 7.23001 11.21 7.46001C11.14 7.69001 11.02 7.89001 10.86 8.06001C10.7 8.25001 10.5 8.39001 10.3 8.49001L4.26 11.31L10.3 14.13C10.5 14.23 10.7 14.37 10.86 14.56C11.02 14.73 11.14 14.93 11.21 15.16Z"/><path d="M22.1302 20.29C22.0502 20.06 21.9302 19.85 21.7702 19.65C21.6102 19.46 21.4102 19.31 21.1802 19.21L14.2502 15.98L13.7902 16.94C13.7002 17.14 13.6502 17.36 13.6502 17.61C13.6302 17.86 13.6702 18.09 13.7402 18.32C13.8102 18.55 13.9302 18.75 14.0902 18.94C14.2502 19.11 14.4402 19.27 14.6402 19.36C16.6068 20.28 18.9335 21.3667 21.6202 22.62L22.0602 21.65C22.1602 21.46 22.2102 21.24 22.2302 20.99C22.2502 20.75 22.2102 20.51 22.1302 20.29Z"/></g></defs></svg>
-
+</div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SCREENS=['home','locations','hallway','suburban'];
-
-/* ---------- fit the 1920x1080 artboards to the window ---------- */
-const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/928));
 fit();addEventListener('resize',fit);
 
-/* ---------- sliders (positions from the Figma header component) ---------- */
 const SL=[
-  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100],x:61,
-   tip:"People and everyday objects help establish a space\u2019s purpose. Removing them makes the hallway feel less active and familiar, drawing attention to its empty architecture."},
-  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100],x:574,
+  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100],x:56,y:67,
+   tip:"People and everyday objects help establish a space’s purpose. Removing them makes the hallway feel less active and familiar, drawing attention to its empty architecture."},
+  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100],x:572,y:67,
    tip:"Repeated architectural elements, such as lights, walls, and doorways, can make different sections of a space look similar. Without familiar objects breaking up these patterns, repetition becomes more noticeable."},
-  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100],x:1086,
+  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100],x:1088,y:61,
    tip:"Lighting affects how we perceive an environment. Unusual brightness, dim areas, or overly uniform illumination can make an otherwise familiar space feel artificial or unsettling."}
 ];
-$('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px">
+$('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px;top:${s.y}px">
   <span class="nm"><span id="n-${s.id}">${s.name}</span><span class="inf" aria-describedby="t-${s.id}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="9" r="8.2"/><path d="M9 7.6v5.6" stroke-width="1.6"/><circle cx="9" cy="5" r=".6" fill="currentColor"/></svg><span class="tip" role="tooltip" id="t-${s.id}">${s.tip}</span></span></span><span class="pc" id="p-${s.id}">0%</span>
   <input type="range" id="s-${s.id}" min="0" max="100" step="0.1" value="0" aria-labelledby="n-${s.id}">
   <span class="lo">${s.lo}</span><span class="hi">${s.hi}</span></div>`).join('');
@@ -306,8 +101,6 @@ $('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px">
 const nearest=(v,stops)=>stops.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
 const val={h:0,r:0,l:0},tw={};
 const key=()=>`${val.h}-${val.r}-${val.l}`;
-
-/* ---------- image cache + crossfade ---------- */
 const cache={};
 const load=src=>cache[src]||(cache[src]=new Promise(res=>{const i=new Image();i.onload=()=>(i.decode?i.decode().catch(()=>{}):Promise.resolve()).then(()=>res(i.src));i.onerror=()=>res(null);i.src=src;}));
 let front=$('#imA'),back=$('#imB'),shown='',want='';
@@ -321,7 +114,6 @@ function show(src){
   });
 }
 const hallSrc=()=>`img/${key()}.webp`;
-
 function paint(s,raw){
   const el=$('#s-'+s.id);el.value=raw;el.style.setProperty('--p',raw+'%');
   const st=nearest(raw,s.stops);
@@ -353,52 +145,8 @@ function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${v
 const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
 pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
 $('#rst').addEventListener('click',()=>setAll([0,0,0]));
-
-/* panel slides up behind the bar, like the header's Slider_Off variant */
-const tog=$('#tog'),pnl=$('#pnl');
-function setPanel(on){tog.setAttribute('aria-pressed',on);pnl.classList.toggle('off',!on);}
-tog.addEventListener('click',()=>{if(abw.classList.contains('on'))about(false);setPanel(tog.getAttribute('aria-pressed')!=='true');});
-
-/* ---------- toast ---------- */
-const toast=$('#toast');let tt;
-function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200);}
-const abw=$('#abw'),abBtn=$('#about');
-let panelWas=false;
-function about(open){if(open===abw.classList.contains('on'))return;
-  if(open){panelWas=!pnl.classList.contains('off');setPanel(false);}else if(panelWas)setPanel(true);
-  abw.classList.toggle('on',open);abBtn.classList.toggle('cur',open);if(!open)abBtn.focus({preventScroll:true});}
-abBtn.addEventListener('click',()=>about(!abw.classList.contains('on')));
-abw.addEventListener('click',e=>{if(e.target===abw)about(false);});
-
-/* ---------- routing with fades ---------- */
-let cur='',first=true;
-function replay(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
-function route(){
-  let r=location.hash.slice(1)||'home';
-  if(!SCREENS.includes(r))r='home';
-  if(r===cur)return;
-  cur=r;
-  SCREENS.forEach(id=>$('#'+id).classList.toggle('on',id===r));
-  if(r==='home'){const a=$('#home .art');if(first)replay(a,'play');else a.classList.remove('play');}
-  if(r==='locations')replay($('#locations .art'),'in');
-  if(r==='hallway')show(hallSrc());else about(false);
-  first=false;
-}
-const go=r=>{location.hash=r;};
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go]');if(!t)return;
-  e.preventDefault();
-  if(t.classList.contains('logo')){replay(t,'zap');setTimeout(()=>go(t.dataset.go),180);}
-  else go(t.dataset.go);
-});
-$('#next').addEventListener('click',()=>go('suburban'));
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(abw.classList.contains('on'))about(false);else if(cur==='suburban')history.back();});
-addEventListener('hashchange',route);
-route();
-
-/* ---------- preload ---------- */
+show(hallSrc());
 const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
-['img/select-bg.webp','img/card-hallway.webp','img/card-suburban.webp','img/suburban.webp'].forEach(load);
 (async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
 }
 </script>
