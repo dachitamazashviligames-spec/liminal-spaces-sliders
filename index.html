@@ -24,7 +24,17 @@ p{margin:0}
 .abs{position:absolute;white-space:nowrap}
 img.v{position:absolute;left:0;top:-152px;width:1920px;height:1080px;object-fit:cover;transition:opacity .38s ease}
 img.v.off{opacity:0}
-.pnl{position:absolute;left:0;top:0;width:1920px;height:181px;background:rgba(28,28,28,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pnl{position:absolute;left:0;top:0;width:1920px;height:181px;background:rgba(28,28,28,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .5s var(--out);z-index:2}
+.pnl.off{transform:translateY(-181px)}
+.pnl.off .sl,.pnl.off .pb,.pnl.off .rst{visibility:hidden;transition:visibility 0s .5s}
+/* tab hanging under the header, right below where the Figma icon sits (x 1525) */
+.tab{position:absolute;left:1525px;top:181px;width:52px;height:40px;display:grid;place-items:center;background:rgba(28,28,28,.9);border-radius:0 0 8px 8px;color:#f5f5f5;transition:color .25s,filter .25s}
+.tab .k{transition:transform .45s var(--out)}
+.tab:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
+.tab:hover .k1{transform:translateY(-7px)}.tab:hover .k2{transform:translateY(9px)}.tab:hover .k3{transform:translateY(-6px)}
+.tab:active{transform:scale(.92)}
+.tab[aria-expanded=true]{color:var(--red)}
+.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
 .hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
 .cap{font-size:16px;letter-spacing:3.2px;color:var(--mut)}
@@ -64,7 +74,7 @@ img.v.off{opacity:0}
 <div class="art">
   <img class="v" id="imA" alt="">
   <img class="v off" id="imB" alt="">
-  <div class="pnl" aria-label="Adjust environment">
+  <div class="pnl off" id="pnl" aria-label="Adjust environment">
     <p class="abs cap" style="left:56px;top:13px">ADJUST ENVIRONMENT</p>
     <div class="hr" style="left:56px;top:45px;width:1443px"></div>
     <div id="sls"></div>
@@ -75,6 +85,7 @@ img.v.off{opacity:0}
     <button class="pb" style="left:1578px" data-p="100,0,50">NORMAL</button>
     <button class="pb" style="left:1728px" data-p="0,100,0">LIMINAL</button>
     <div class="hr" style="left:1578px;top:113px;width:282px"></div>
+    <button class="tab" id="tab" aria-expanded="false" aria-controls="pnl" title="Show or hide controls"><svg width="26" height="22" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
     <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
   </div>
 </div>
@@ -145,6 +156,8 @@ function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${v
 const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
 pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
 $('#rst').addEventListener('click',()=>setAll([0,0,0]));
+const tab=$('#tab'),pnl=$('#pnl');
+tab.addEventListener('click',()=>{const on=pnl.classList.toggle('off')===false;tab.setAttribute('aria-expanded',on);});
 show(hallSrc());
 const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
 (async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
