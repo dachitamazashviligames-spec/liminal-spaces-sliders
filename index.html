@@ -84,10 +84,10 @@ img.v.off{opacity:0}
 .abt svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .abt .g{fill:#fff;transition:fill .25s ease-out,filter .25s ease-out}
 .abt .u{fill:var(--red);opacity:0;transform-box:view-box;transform-origin:41px 32px;transform:scaleX(0);transition:transform .25s ease-out,opacity 0s .25s}
-.abt:hover .g{fill:var(--red);filter:drop-shadow(0 0 6.5px rgba(241,91,65,.7)) drop-shadow(0 0 2.5px #f15b41)}
-.abt:hover .u{opacity:1;transform:scaleX(1);transition:transform .25s ease-out,opacity 0s}
+.abt.hov .g{fill:var(--red);filter:drop-shadow(0 0 6.5px rgba(241,91,65,.7)) drop-shadow(0 0 2.5px #f15b41)}
+.abt.hov .u{opacity:1;transform:scaleX(1);transition:transform .25s ease-out,opacity 0s}
 .abt.cur .g{fill:var(--red)}
-.abt:active .u{transform:scaleX(.742);transition-duration:.1s}
+.abt.hov:active .u{transform:scaleX(.742);transition-duration:.1s}
 .abt:focus{outline:none}
 /* ---- About popup: layout from the Figma About_Panel (panel at 288,294 minus the 152px header) ---- */
 .abw{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
@@ -260,7 +260,14 @@ if(MODE==='icon'){
   onMsg(m=>{if(m.type==='state')ico.setAttribute('aria-pressed',!!m.open);if(m.type==='ping')send({type:'hello',from:'icon'});});
   send({type:'hello',from:'icon'});
 }else if(MODE==='about'){
-  abt.addEventListener('click',()=>send({type:'about'}));
+  const hov=on=>abt.classList.toggle('hov',on);
+  abt.addEventListener('pointerenter',()=>hov(true));
+  abt.addEventListener('pointermove',()=>hov(true));
+  abt.addEventListener('pointerleave',()=>hov(false));
+  document.addEventListener('mouseleave',()=>hov(false));
+  addEventListener('blur',()=>hov(false));
+  addEventListener('pointerout',e=>{if(!e.relatedTarget)hov(false);});
+  abt.addEventListener('click',()=>{send({type:'about'});abt.blur();});
   onMsg(m=>{if(m.type==='state'){abt.classList.toggle('cur',!!m.about);abt.setAttribute('aria-expanded',!!m.about);}if(m.type==='ping')send({type:'hello',from:'about'});});
   send({type:'hello',from:'about'});
 }else{
