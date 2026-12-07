@@ -28,13 +28,14 @@ img.v.off{opacity:0}
 .pnl.off{transform:translateY(-181px)}
 .pnl.off .sl,.pnl.off .pb,.pnl.off .rst{visibility:hidden;transition:visibility 0s .5s}
 /* tab hanging under the header, right below where the Figma icon sits (x 1525) */
-.tab{position:absolute;left:1525px;top:181px;width:52px;height:40px;display:grid;place-items:center;background:rgba(28,28,28,.9);border-radius:0 0 8px 8px;color:#f5f5f5;transition:color .25s,filter .25s}
+.tab{position:absolute;left:1525px;top:181px;width:52px;height:40px;display:grid;place-items:center;background:#1c1c1c;border:0;outline:none;border-radius:0 0 8px 8px;color:#f5f5f5;transition:color .25s,filter .25s,opacity .3s}
+.tab.gone{opacity:0;pointer-events:none}
 .tab .k{transition:transform .45s var(--out)}
 .tab:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
 .tab:hover .k1{transform:translateY(-7px)}.tab:hover .k2{transform:translateY(9px)}.tab:hover .k3{transform:translateY(-6px)}
 .tab:active{transform:scale(.92)}
 .tab[aria-expanded=true]{color:var(--red)}
-.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tab:focus{outline:none}
 .vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
 .hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
 .cap{font-size:16px;letter-spacing:3.2px;color:var(--mut)}
@@ -67,10 +68,21 @@ img.v.off{opacity:0}
 .rst:hover{color:var(--red);text-shadow:var(--glow)}
 .rst svg{transition:transform .5s var(--out)}
 .rst:hover svg{transform:rotate(-200deg)}
+.ico{display:none}
+html.icon-mode,html.icon-mode body{background:transparent}
+html.icon-mode .art{display:none}
+html.icon-mode .ico{position:fixed;inset:0;display:grid;place-items:center;background:#1c1c1c;color:#f5f5f5;border:0;outline:none;cursor:pointer;transition:color .25s,filter .25s}
+.ico svg{width:32px;height:27px}
+.ico .k{transition:transform .45s var(--out)}
+.ico:hover,html.icon-mode .ico:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
+.ico:hover .k1{transform:translateY(-7px)}.ico:hover .k2{transform:translateY(9px)}.ico:hover .k3{transform:translateY(-6px)}
+.ico:active svg{transform:scale(.92)}
+html.icon-mode .ico[aria-pressed=true]{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<button class="ico" id="ico" aria-pressed="false" title="Show or hide controls"><svg viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
 <div class="art">
   <img class="v" id="imA" alt="">
   <img class="v off" id="imB" alt="">
@@ -93,6 +105,13 @@ img.v.off{opacity:0}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ICON=innerHeight<160&&innerWidth<260;
+if(ICON)document.documentElement.classList.add('icon-mode');
+/* the small copy in the header and the big copy talk over a shared channel (same origin) */
+let bc=null;try{bc=new BroadcastChannel('liminal-panel');}catch(e){}
+/* one route only: BroadcastChannel, or localStorage events where it's missing */
+const send=m=>{if(bc){try{bc.postMessage(m);}catch(e){}return;}try{localStorage.setItem('liminal-panel',JSON.stringify({...m,t:Date.now()+Math.random()}));}catch(e){}};
+const onMsg=fn=>{if(bc){bc.onmessage=e=>fn(e.data);return;}addEventListener('storage',e=>{if(e.key==='liminal-panel'&&e.newValue){try{fn(JSON.parse(e.newValue));}catch(_){}}});};
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/928));
 fit();addEventListener('resize',fit);
 
@@ -156,11 +175,23 @@ function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${v
 const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
 pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
 $('#rst').addEventListener('click',()=>setAll([0,0,0]));
-const tab=$('#tab'),pnl=$('#pnl');
-tab.addEventListener('click',()=>{const on=pnl.classList.toggle('off')===false;tab.setAttribute('aria-expanded',on);});
+const tab=$('#tab'),pnl=$('#pnl'),ico=$('#ico');
+const setOpen=on=>{pnl.classList.toggle('off',!on);tab.setAttribute('aria-expanded',on);send({type:'state',open:on});};
+tab.addEventListener('click',()=>setOpen(pnl.classList.contains('off')));
+if(ICON){
+  ico.addEventListener('click',()=>send({type:'toggle'}));
+  onMsg(m=>{if(m.type==='state')ico.setAttribute('aria-pressed',m.open);if(m.type==='ping')send({type:'hello'});});
+  send({type:'hello'});
+}else{
+  /* once the header copy says hello, the tab under the header isn't needed */
+  onMsg(m=>{if(m.type==='toggle')setOpen(pnl.classList.contains('off'));if(m.type==='hello'){tab.classList.add('gone');send({type:'state',open:!pnl.classList.contains('off')});}});
+  send({type:'ping'});
+}
+if(!ICON){
 show(hallSrc());
 const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
 (async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
+}
 }
 </script>
 </body>
