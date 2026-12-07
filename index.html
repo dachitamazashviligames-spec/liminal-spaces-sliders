@@ -68,10 +68,50 @@ img.v.off{opacity:0}
 .rst:hover{color:var(--red);text-shadow:var(--glow)}
 .rst svg{transition:transform .5s var(--out)}
 .rst:hover svg{transform:rotate(-200deg)}
-.ico{display:none}
-html.icon-mode,html.icon-mode body{background:transparent}
-html.icon-mode .art{display:none}
-html.icon-mode .ico{position:fixed;inset:0;display:grid;place-items:center;background:#1c1c1c;color:#f5f5f5;border:0;outline:none;cursor:pointer;transition:color .25s,filter .25s}
+.ico,.abt{display:none}
+/* ---- small copies: chosen by size before any script runs, so the first paint is already right ---- */
+@media (max-width:299px) and (max-height:159px){
+  html,body{background:#1c1c1c}
+  .art{display:none}
+}
+@media (max-width:299px) and (max-height:159px) and (max-aspect-ratio:3/2){
+  .ico{position:fixed;inset:0;display:grid;place-items:center;background:#1c1c1c;color:#f5f5f5;border:0;outline:none;cursor:pointer;transition:color .25s,filter .25s}
+}
+@media (max-width:299px) and (max-height:159px) and (min-aspect-ratio:3/2){
+  .abt{position:fixed;inset:0;display:block;background:#1c1c1c;border:0;outline:none;cursor:pointer}
+}
+/* ABOUT link copy: an 82x39 box, glyphs outlined from the Figma ABOUT component */
+.abt svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.abt .g{fill:#fff;transition:fill .25s ease-out,filter .25s ease-out}
+.abt .u{fill:var(--red);opacity:0;transform-box:view-box;transform-origin:41px 32px;transform:scaleX(0);transition:transform .25s ease-out,opacity 0s .25s}
+.abt:hover .g{fill:var(--red);filter:drop-shadow(0 0 6.5px rgba(241,91,65,.7)) drop-shadow(0 0 2.5px #f15b41)}
+.abt:hover .u,.abt.cur .u{opacity:1;transform:scaleX(1);transition:transform .25s ease-out,opacity 0s}
+.abt.cur .g{fill:var(--red)}
+.abt:active .u{transform:scaleX(.742);transition-duration:.1s}
+.abt:focus{outline:none}
+/* ---- About popup: layout from the Figma About_Panel (panel at 288,294 minus the 152px header) ---- */
+.abw{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.3);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.abw.on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.ab{position:absolute;left:288px;top:142px;width:1344px;height:668px;background:rgba(28,28,28,.97);border-radius:24px;box-shadow:0 32px 80px rgba(0,0,0,.55);translate:0 24px;transition:translate .5s var(--out)}
+.abw.on .ab{translate:0 0}
+.ab div,.ab p,.ab h2,.ab h3,.ab svg{position:absolute;margin:0;white-space:nowrap;font-weight:400}
+.ab .q{opacity:0}
+.abw.on .q{animation:fadeIn .6s var(--out) both;animation-delay:var(--d)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ab .hd{height:43px;border-bottom:1px solid rgba(169,175,180,.4)}
+.ab .h22{left:0;top:0;font:350 22px/normal var(--txt);letter-spacing:.12em;color:#fff}
+.ab .ttl{font:400 40px/1.08 "Ludd Local",sans-serif;letter-spacing:.16em;color:#fff}
+.ab .ttl b{font-weight:400;color:var(--red)}
+.ab .tx{width:416px;white-space:normal;font:300 16px/1.5 var(--txt);color:#e6e6e6}
+.ab .bar{font-family:Barlow,var(--txt)}
+.ab .num{left:0;top:0;font:400 36px/normal "Ludd Local",sans-serif;letter-spacing:.2em;color:#fff}
+.ab .st{left:0;top:59px;font:350 19px/normal var(--txt);letter-spacing:.03em;color:var(--red)}
+.ab .sd{left:0;top:90px;width:181px;white-space:normal;font:300 15px/1.5 var(--txt);color:#e6e6e6}
+.ab .ar{left:0;top:52px;width:24px;height:24px;color:#fff}
+.ab .wt{left:56px;top:4px;font:600 19px/normal var(--txt);letter-spacing:.03em;color:var(--red)}
+.ab .wd{left:56px;top:35px;white-space:normal;font:300 15px/1.5 var(--txt);color:#e6e6e6}
+.ab .ic{color:#fff}
+.ab .lb{border-left:1px solid rgba(169,175,180,.4)}
 .ico svg{width:32px;height:27px}
 .ico .k{transition:transform .45s var(--out)}
 .ico:hover,html.icon-mode .ico:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
@@ -83,9 +123,31 @@ html.icon-mode .ico[aria-pressed=true]{color:var(--red)}
 </head>
 <body>
 <button class="ico" id="ico" aria-pressed="false" title="Show or hide controls"><svg viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
+<button class="abt" id="abt" aria-haspopup="dialog" aria-expanded="false" aria-label="About"><svg viewBox="0 0 82 39" aria-hidden="true"><path class="g" d="M10.3125 24L14.5 12.6406H15.8594L20.0469 24H18.3281L15.1797 14.8359L12.0312 24H10.3125ZM12.2422 21.5078V19.9922H18.2188V21.5078H12.2422ZM25.9031 24V22.5234H28.9813C29.825 22.5234 30.4214 22.362 30.7703 22.0391C31.1245 21.7161 31.3016 21.2917 31.3016 20.7656V20.7422C31.3016 20.1797 31.1505 19.7318 30.8484 19.3984C30.5516 19.0599 30.0594 18.8906 29.3719 18.8906H25.9031V17.4531H29.3719C29.9604 17.4531 30.4031 17.3151 30.7 17.0391C31.0021 16.7578 31.1531 16.349 31.1531 15.8125C31.1531 15.2448 30.9865 14.8203 30.6531 14.5391C30.3198 14.2578 29.8198 14.1172 29.1531 14.1172H25.9031V12.6406H29.4422C30.562 12.6406 31.3953 12.9193 31.9422 13.4766C32.4891 14.0339 32.7625 14.7812 32.7625 15.7188C32.7625 16.2865 32.5958 16.8073 32.2625 17.2812C31.9292 17.75 31.4057 18.0495 30.6922 18.1797C31.3953 18.2839 31.9396 18.5938 32.325 19.1094C32.7156 19.625 32.9109 20.2161 32.9109 20.8828V20.9062C32.9109 21.8333 32.6115 22.5807 32.0125 23.1484C31.4135 23.7161 30.601 24 29.575 24H25.9031ZM24.9656 24V12.6406H26.5516V24H24.9656ZM42.0172 24.1172C41.2151 24.1172 40.5146 23.9453 39.9156 23.6016C39.3167 23.2526 38.8505 22.763 38.5172 22.1328C38.1891 21.5026 38.025 20.7682 38.025 19.9297V16.7109C38.025 15.8672 38.1891 15.1328 38.5172 14.5078C38.8505 13.8776 39.3167 13.3906 39.9156 13.0469C40.5146 12.6979 41.2151 12.5234 42.0172 12.5234C42.8193 12.5234 43.5198 12.6979 44.1188 13.0469C44.7177 13.3906 45.1813 13.8776 45.5094 14.5078C45.8427 15.1328 46.0094 15.8672 46.0094 16.7109V19.9297C46.0094 20.7682 45.8427 21.5026 45.5094 22.1328C45.1813 22.763 44.7177 23.2526 44.1188 23.6016C43.5198 23.9453 42.8193 24.1172 42.0172 24.1172ZM42.0172 22.5469C42.7307 22.5469 43.301 22.3125 43.7281 21.8438C44.1604 21.375 44.3766 20.7552 44.3766 19.9844V16.6562C44.3766 15.8802 44.1604 15.2604 43.7281 14.7969C43.301 14.3281 42.7307 14.0938 42.0172 14.0938C41.3089 14.0938 40.7385 14.3281 40.3062 14.7969C39.874 15.2604 39.6578 15.8802 39.6578 16.6562V19.9844C39.6578 20.7552 39.874 21.375 40.3062 21.8438C40.7385 22.3125 41.3089 22.5469 42.0172 22.5469ZM55.3031 24.1172C54.0375 24.1172 53.0557 23.75 52.3578 23.0156C51.6651 22.276 51.3187 21.2344 51.3187 19.8906V12.6406H52.9125V19.9453C52.9125 20.7734 53.1208 21.4141 53.5375 21.8672C53.9542 22.3203 54.5427 22.5469 55.3031 22.5469C56.0687 22.5469 56.6599 22.3203 57.0766 21.8672C57.4984 21.4141 57.7094 20.7734 57.7094 19.9453V12.6406H59.3031V19.8906C59.3031 21.2344 58.9542 22.276 58.2562 23.0156C57.5583 23.75 56.574 24.1172 55.3031 24.1172ZM66.8078 24V13.5703H68.4016V24H66.8078ZM63.5969 14.1562V12.6406H71.6125V14.1562H63.5969Z"/><rect class="u" x="10" y="31" width="62" height="2"/></svg></button>
 <div class="art">
   <img class="v" id="imA" alt="">
   <img class="v off" id="imB" alt="">
+  <div class="abw" id="abw">
+    <div class="ab" role="dialog" aria-modal="true" aria-label="About">
+      <div class="hd q" style="left:64px;top:48px;width:1216px;--d:.12s"><h3 class="h22">ABOUT</h3></div>
+      <h2 class="ttl q" style="left:64px;top:131px;--d:.165s">WHAT ARE<br><b>LIMINAL</b> SPACES?</h2>
+      <p class="tx q" style="left:64px;top:241px;--d:.21s">The term liminal comes from the Latin limen, meaning threshold. It originally described a transitional state between two stages of life or social identity.</p>
+      <p class="tx q" style="left:64px;top:329px;--d:.255s">Today, it is also used to describe physical environments that feel familiar yet unusually empty, ambiguous, or disconnected from their expected purpose.</p>
+      <h3 class="h22 bar q" style="left:64px;top:441px;font-weight:400;--d:.3s">ABOUT THIS PROJECT</h3>
+      <p class="tx bar q" style="left:64px;top:483px;--d:.345s">Liminal Spaces is an interactive exploration of how ordinary environments can feel unfamiliar. Adjust elements such as human presence, repetition, and lighting to see how each change affects the atmosphere of a space.</p>
+      <div style="left:536px;top:131px;width:1px;height:473px;background:rgba(169,175,180,.4)"></div>
+      <div class="hd q" style="left:593px;top:131px;width:687px;--d:.39s"><h3 class="h22">THREE STAGES OF TRANSITION</h3></div>
+      <div class="q" style="left:593px;top:198px;width:181px;height:136px;--d:.435s"><p class="num">01</p><p class="st">SEPARATION</p><p class="sd">Leaving a familiar state or identity.</p></div>
+      <div class="q" style="left:798px;top:198px;width:24px;height:76px;--d:.4575s"><svg class="ar" viewBox="0 0 23 23"><g transform="rotate(180 11.5 11.5)" fill="currentColor"><path d="M22.0602 0.97L21.6202 0C18.9402 1.25333 16.6135 2.34 14.6402 3.26C14.4402 3.35 14.2502 3.51 14.0902 3.68C13.9302 3.87 13.8102 4.07 13.7402 4.3C13.6702 4.53 13.6302 4.76 13.6502 5.01C13.6502 5.26 13.7002 5.48 13.7902 5.68L14.2502 6.64L21.1802 3.41C21.4102 3.31 21.6102 3.16 21.7702 2.97C21.9302 2.77 22.0502 2.56 22.1302 2.33C22.2102 2.11 22.2502 1.87 22.2302 1.63C22.2102 1.38 22.1602 1.16 22.0602 0.97Z"/><path d="M11.21 15.16C11.28 15.39 11.32 15.64 11.3 15.87C11.3 16.12 11.24 16.35 11.15 16.55L10.7 17.52C8.34667 16.42 6.23333 15.4333 4.36 14.56C2.38 13.63 1.28 13.12 1.05 13.02C0.72 12.89 0.47 12.67 0.29 12.36C0.11 12.05 0.02 11.71 0 11.34V11.28C0.02 10.91 0.11 10.57 0.29 10.26C0.47 9.95001 0.72 9.73001 1.05 9.60001C1.28 9.50001 2.38 8.99001 4.36 8.06001C6.24 7.19334 8.35333 6.20667 10.7 5.10001L11.15 6.07001C11.24 6.27001 11.3 6.50001 11.3 6.75001C11.32 6.98001 11.28 7.23001 11.21 7.46001C11.14 7.69001 11.02 7.89001 10.86 8.06001C10.7 8.25001 10.5 8.39001 10.3 8.49001L4.26 11.31L10.3 14.13C10.5 14.23 10.7 14.37 10.86 14.56C11.02 14.73 11.14 14.93 11.21 15.16Z"/><path d="M22.1302 20.29C22.0502 20.06 21.9302 19.85 21.7702 19.65C21.6102 19.46 21.4102 19.31 21.1802 19.21L14.2502 15.98L13.7902 16.94C13.7002 17.14 13.6502 17.36 13.6502 17.61C13.6302 17.86 13.6702 18.09 13.7402 18.32C13.8102 18.55 13.9302 18.75 14.0902 18.94C14.2502 19.11 14.4402 19.27 14.6402 19.36C16.6068 20.28 18.9335 21.3667 21.6202 22.62L22.0602 21.65C22.1602 21.46 22.2102 21.24 22.2302 20.99C22.2502 20.75 22.2102 20.51 22.1302 20.29Z"/></g></svg></div>
+      <div class="q" style="left:846px;top:198px;width:181px;height:136px;--d:.48s"><p class="num">02</p><p class="st">LIMINALITY</p><p class="sd">Existing between an old state and a new one.</p></div>
+      <div class="q" style="left:1051px;top:198px;width:24px;height:76px;--d:.5025s"><svg class="ar" viewBox="0 0 23 23"><g transform="rotate(180 11.5 11.5)" fill="currentColor"><path d="M22.0602 0.97L21.6202 0C18.9402 1.25333 16.6135 2.34 14.6402 3.26C14.4402 3.35 14.2502 3.51 14.0902 3.68C13.9302 3.87 13.8102 4.07 13.7402 4.3C13.6702 4.53 13.6302 4.76 13.6502 5.01C13.6502 5.26 13.7002 5.48 13.7902 5.68L14.2502 6.64L21.1802 3.41C21.4102 3.31 21.6102 3.16 21.7702 2.97C21.9302 2.77 22.0502 2.56 22.1302 2.33C22.2102 2.11 22.2502 1.87 22.2302 1.63C22.2102 1.38 22.1602 1.16 22.0602 0.97Z"/><path d="M11.21 15.16C11.28 15.39 11.32 15.64 11.3 15.87C11.3 16.12 11.24 16.35 11.15 16.55L10.7 17.52C8.34667 16.42 6.23333 15.4333 4.36 14.56C2.38 13.63 1.28 13.12 1.05 13.02C0.72 12.89 0.47 12.67 0.29 12.36C0.11 12.05 0.02 11.71 0 11.34V11.28C0.02 10.91 0.11 10.57 0.29 10.26C0.47 9.95001 0.72 9.73001 1.05 9.60001C1.28 9.50001 2.38 8.99001 4.36 8.06001C6.24 7.19334 8.35333 6.20667 10.7 5.10001L11.15 6.07001C11.24 6.27001 11.3 6.50001 11.3 6.75001C11.32 6.98001 11.28 7.23001 11.21 7.46001C11.14 7.69001 11.02 7.89001 10.86 8.06001C10.7 8.25001 10.5 8.39001 10.3 8.49001L4.26 11.31L10.3 14.13C10.5 14.23 10.7 14.37 10.86 14.56C11.02 14.73 11.14 14.93 11.21 15.16Z"/><path d="M22.1302 20.29C22.0502 20.06 21.9302 19.85 21.7702 19.65C21.6102 19.46 21.4102 19.31 21.1802 19.21L14.2502 15.98L13.7902 16.94C13.7002 17.14 13.6502 17.36 13.6502 17.61C13.6302 17.86 13.6702 18.09 13.7402 18.32C13.8102 18.55 13.9302 18.75 14.0902 18.94C14.2502 19.11 14.4402 19.27 14.6402 19.36C16.6068 20.28 18.9335 21.3667 21.6202 22.62L22.0602 21.65C22.1602 21.46 22.2102 21.24 22.2302 20.99C22.2502 20.75 22.2102 20.51 22.1302 20.29Z"/></g></svg></div>
+      <div class="q" style="left:1099px;top:198px;width:181px;height:136px;--d:.525s"><p class="num">03</p><p class="st">INCORPORATION</p><p class="sd">Entering a new state or identity.</p></div>
+      <div class="hd q" style="left:593px;top:406px;width:687px;--d:.57s"><h3 class="h22">WHY SPACES FEEL LIMINAL</h3></div>
+      <div class="q" style="left:593px;top:473px;width:229px;height:85px;--d:.615s"><svg class="ic" style="left:2.5px;top:4.5px;width:35px;height:39px" viewBox="0 0 34.85 39.4" fill="currentColor"><path d="M31.38,30.75l-7.01-2.86c-1.17-.54-1.91-1.71-1.91-2.99v-1.03c0-.49.08-.98.24-1.44,0,0,4.4-5.88,4.4-11.3,0-6.77-4.33-11.13-9.68-11.13S7.74,4.36,7.74,11.13c0,5.42,4.41,11.3,4.41,11.3.16.46.24.95.24,1.44v1.03c0,1.28-.75,2.45-1.92,2.99l-7,2.86c-1.63.75-2.79,2.25-3.11,4.01l-.36,4.64h34.85l-.36-4.64C34.17,33,33.01,31.5,31.38,30.75Z"/></svg><p class="wt">ABSENCE</p><p class="wd" style="width:149px">A lack of people or activity.</p></div>
+      <div class="q lb" style="left:822px;top:473px;width:229px;height:108px;--d:.66s"><svg class="ic" style="left:28px;top:6px;width:34px;height:36px" viewBox="0 0 39.4 41.42" fill="currentColor"><polygon points="39.4 30.47 19.7 41.42 0 30.47 7.88 26.1 19.7 32.66 31.52 26.1 39.4 30.47"/><polygon points="39.4 10.94 31.52 15.32 29.56 16.41 19.7 21.89 9.84 16.41 7.88 15.32 0 10.94 19.7 0 39.4 10.94"/><polygon points="39.4 20.79 29.85 26.1 19.7 31.74 9.55 26.1 0 20.79 7.88 16.41 19.7 22.98 31.52 16.41 39.4 20.79"/></svg><p class="wt" style="left:81px">REPETITION</p><p class="wd" style="left:81px;width:125px">Recurring architectural patterns.</p></div>
+      <div class="q lb" style="left:1051px;top:473px;width:229px;height:131px;--d:.705s"><svg class="ic" style="left:34.5px;top:7px;width:21px;height:34px" viewBox="0 0 20.84 34.13" fill="currentColor"><path d="M14.24,32.26h.01c-.07-.22-.28-.36-.51-.36h-6.76c-.16,0-.32.07-.42.21-.18.23-.13.57.1.75,2.18,1.69,5.23,1.69,7.41,0C14.25,32.71,14.32,32.47,14.24,32.26ZM14.62,28.32H6.23c-.6,0-1.08.48-1.08,1.08s.48,1.07,1.08,1.07h8.39c.59,0,1.08-.48,1.07-1.07C15.69,28.8,15.21,28.32,14.62,28.32ZM15.41,22.89v2.06c0,.4-.33.73-.73.73H6.17c-.4,0-.73-.33-.73-.73v-2.06c0-3.31-5.44-6.12-5.44-12.47S5.3-.6,11.56.06c5.65.6,9.83,5.87,9.22,11.52C20.18,17.13,15.41,19.79,15.41,22.89Z"/></svg><p class="wt" style="left:81px">LIGHTING</p><p class="wd" style="left:81px;width:125px">Unusual or uniform lighting that feels artificial.</p></div>
+    </div>
+  </div>
   <div class="pnl off" id="pnl" aria-label="Adjust environment">
     <p class="abs cap" style="left:56px;top:13px">ADJUST ENVIRONMENT</p>
     <div class="hr" style="left:56px;top:45px;width:1443px"></div>
@@ -105,8 +167,11 @@ html.icon-mode .ico[aria-pressed=true]{color:var(--red)}
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const ICON=innerHeight<160&&innerWidth<260;
-if(ICON)document.documentElement.classList.add('icon-mode');
+/* which copy is this? the big panel, the header icon (squarish) or the ABOUT link (wide); same rule as the CSS media queries */
+const small=innerWidth<300&&innerHeight<160;
+const MODE=!small?'main':(innerWidth/innerHeight>=1.5?'about':'icon');
+const ICON=MODE==='icon';
+if(small)document.documentElement.classList.add(MODE+'-mode');
 /* the small copy in the header and the big copy talk over a shared channel (same origin) */
 let bc=null;try{bc=new BroadcastChannel('liminal-panel');}catch(e){}
 /* one route only: BroadcastChannel, or localStorage events where it's missing */
@@ -175,19 +240,39 @@ function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${v
 const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
 pbs.forEach(b=>b.addEventListener('click',()=>setAll(b.dataset.p.split(',').map(Number))));
 $('#rst').addEventListener('click',()=>setAll([0,0,0]));
-const tab=$('#tab'),pnl=$('#pnl'),ico=$('#ico');
-const setOpen=on=>{pnl.classList.toggle('off',!on);tab.setAttribute('aria-expanded',on);send({type:'state',open:on});};
-tab.addEventListener('click',()=>setOpen(pnl.classList.contains('off')));
-if(ICON){
+const tab=$('#tab'),pnl=$('#pnl'),ico=$('#ico'),abt=$('#abt'),abw=$('#abw');
+const isOpen=()=>!pnl.classList.contains('off'),aboutOn=()=>abw.classList.contains('on');
+const tell=()=>send({type:'state',open:isOpen(),about:aboutOn()});
+const setOpen=on=>{pnl.classList.toggle('off',!on);tab.setAttribute('aria-expanded',on);tell();};
+/* About: closes the slider panel while it is up and brings it back afterwards */
+let panelWas=false;
+function about(on,restore=true){
+  if(on===aboutOn())return;
+  if(on){panelWas=isOpen();if(panelWas)pnl.classList.add('off');}
+  else if(restore&&panelWas)pnl.classList.remove('off');
+  abw.classList.toggle('on',on);tab.setAttribute('aria-expanded',isOpen());tell();
+}
+tab.addEventListener('click',()=>{if(aboutOn())about(false,false);setOpen(!isOpen());});
+abw.addEventListener('click',e=>{if(!e.target.closest('.ab'))about(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&aboutOn())about(false);});
+if(MODE==='icon'){
   ico.addEventListener('click',()=>send({type:'toggle'}));
-  onMsg(m=>{if(m.type==='state')ico.setAttribute('aria-pressed',m.open);if(m.type==='ping')send({type:'hello'});});
-  send({type:'hello'});
+  onMsg(m=>{if(m.type==='state')ico.setAttribute('aria-pressed',!!m.open);if(m.type==='ping')send({type:'hello',from:'icon'});});
+  send({type:'hello',from:'icon'});
+}else if(MODE==='about'){
+  abt.addEventListener('click',()=>send({type:'about'}));
+  onMsg(m=>{if(m.type==='state'){abt.classList.toggle('cur',!!m.about);abt.setAttribute('aria-expanded',!!m.about);}if(m.type==='ping')send({type:'hello',from:'about'});});
+  send({type:'hello',from:'about'});
 }else{
-  /* once the header copy says hello, the tab under the header isn't needed */
-  onMsg(m=>{if(m.type==='toggle')setOpen(pnl.classList.contains('off'));if(m.type==='hello'){tab.classList.add('gone');send({type:'state',open:!pnl.classList.contains('off')});}});
+  onMsg(m=>{
+    if(m.type==='toggle'){if(aboutOn())about(false,false);setOpen(!isOpen());}
+    if(m.type==='about')about(!aboutOn());
+    /* once the header icon copy says hello, the tab under the header isn't needed */
+    if(m.type==='hello'){if(m.from!=='about')tab.classList.add('gone');tell();}
+  });
   send({type:'ping'});
 }
-if(!ICON){
+if(MODE==='main'){
 show(hallSrc());
 const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
 (async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
