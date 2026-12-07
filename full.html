@@ -114,49 +114,67 @@ p,h1,h2{margin:0;font-weight:400}
   </div>
 </section>
 
-<!-- ================= HALLWAY ================= -->
+<!-- ================= HALLWAY (header + panel matched to the Illustrator layout) ================= -->
 <style>
 .hw img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .38s ease}
 .hw img.v.off{opacity:0}
-.bar{position:absolute;left:0;top:0;width:1920px;height:152px;background:var(--bar);z-index:2}
-.vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
-.hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
-.tog{position:absolute;left:1525px;top:53px;width:52px;height:47px;display:grid;place-items:center;color:#f5f5f5;transition:color .2s,filter .2s,transform .15s}
-.tog:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.7))}
-.tog .k{transition:transform .45s var(--out)}
-.tog:hover .k1{transform:translateY(-7px)}.tog:hover .k2{transform:translateY(9px)}.tog:hover .k3{transform:translateY(-6px)}
+.bar{position:absolute;left:0;top:0;width:1920px;height:100px;background:var(--bar);z-index:7}
+.mid{position:absolute;top:50px;translate:0 -50%}
+.vr{position:absolute;width:1px;background:rgba(169,175,180,.4)}
+.hr{position:absolute;height:1px;background:rgba(169,175,180,.4)}
+.bar .logo{font-size:34px;letter-spacing:.17em}
+.bar .logo b,.bar .logo span{letter-spacing:.17em}
+.bar .logo:hover b,.bar .logo:hover span{letter-spacing:.24em}
+.bar .lnk{top:50px;translate:0 -50%}
+.bar .lnk::after{top:34px}
+.lnk.cur{color:var(--red)}
+.tog{position:absolute;left:1511px;top:50px;translate:0 -50%;width:52px;height:44px;display:grid;place-items:center;color:#f5f5f5;transition:color .25s,filter .25s,transform .15s}
+.tog circle{fill:currentColor;transition:transform .45s var(--out)}
+.tog:hover{filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
+.tog:hover .k1{transform:translateX(16px)}.tog:hover .k2{transform:translateX(-12px)}.tog:hover .k3{transform:translateX(-12px)}
+.tog[aria-pressed=true]{color:var(--red)}
+.tog:hover{color:var(--red)}
 .tog:active{transform:scale(.92)}
-.pnum{left:1690px;top:47px;font:400 48px/normal var(--disp)}
-.arr{position:absolute;top:57px;width:42px;height:42px;display:grid;place-items:center;color:#fff;transition:color .2s,filter .2s}
-.arr svg{width:22.24px;height:22.62px}
+.pnum{right:105px;top:50px;translate:0 -50%;font:400 30px/1 var(--disp);letter-spacing:.22em;margin-right:-.22em}
+.arr{position:absolute;top:50px;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;color:#fff;transition:color .2s,filter .2s}
+.arr svg{width:25px;height:25.4px}
 .arr:hover{color:var(--red);filter:drop-shadow(0 0 5px #f15b41) drop-shadow(0 0 10px rgba(241,91,65,.6))}
 .arr:active{filter:none}
 .arr[disabled]{opacity:.3;cursor:default;color:#fff;filter:none}
-.pnl{position:absolute;left:0;top:0;width:1920px;height:333px;background:rgba(28,28,28,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:1;transition:transform .5s var(--ease)}
-.pnl.off{transform:translateY(-181px)}
+.pnl{position:absolute;left:0;top:0;width:1920px;height:319px;background:rgba(28,28,28,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2;transition:transform .5s var(--out)}
+.pnl.off{transform:translateY(-219px)}
 .cap{font-size:16px;letter-spacing:3.2px;color:var(--mut)}
-.sl{position:absolute;width:411px;height:91px}
-.sl .nm,.sl .pc,.sl .lo,.sl .hi{position:absolute;font-size:20px;letter-spacing:4px;white-space:nowrap}
-.sl .nm{left:0;top:0}
-.sl .pc{right:1px;top:0;color:var(--red);font-variant-numeric:tabular-nums}
-.sl .lo{left:0;top:67px;color:var(--mut)}
-.sl .hi{right:1px;top:67px;color:var(--mut)}
-.sl input{position:absolute;left:-10px;top:26px;width:431px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
+.sl{position:absolute;top:194px;width:412px;height:100px}
+.sl .nm,.sl .pc,.sl .lo,.sl .hi{position:absolute;font-size:19px;letter-spacing:3.8px;white-space:nowrap}
+.sl .nm{left:0;top:0;display:flex;align-items:center;gap:6px}
+.sl .pc{right:0;top:0;color:var(--red);font-variant-numeric:tabular-nums}
+.sl .lo{left:0;top:66px;color:var(--mut)}
+.sl .hi{right:0;top:66px;color:var(--mut)}
+.inf{position:relative;width:22px;height:22px;display:grid;place-items:center;color:var(--mut);transition:color .2s}
+.inf svg{width:18px;height:18px}
+.inf:hover,.inf:focus-visible,.inf.open{color:#fff;outline:none}
+.tip{position:absolute;left:-14px;top:36px;width:300px;padding:15px 18px;background:rgba(28,28,28,.96);border:1px solid rgba(169,175,180,.35);border-radius:8px;font-size:15px;line-height:1.45;letter-spacing:.2px;color:#ececec;white-space:normal;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.45);opacity:0;visibility:hidden;translate:0 8px;scale:.97;transform-origin:22px 0;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out),visibility 0s linear .25s;pointer-events:none;z-index:5}
+.tip::before{content:"";position:absolute;left:14px;top:-12px;width:0;height:0;border-left:0 solid transparent;border-right:16px solid transparent;border-bottom:12px solid rgba(169,175,180,.35)}
+.tip::after{content:"";position:absolute;left:15px;top:-10px;width:0;height:0;border-right:14px solid transparent;border-bottom:11px solid rgba(28,28,28,.96)}
+.inf:hover .tip,.inf:focus-visible .tip,.inf.open .tip{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out)}
+.sl input{position:absolute;left:-10px;top:26px;width:432px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
 .sl input:active{cursor:grabbing}
-.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
-.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
+.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.3) var(--p))}
+.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.3) var(--p))}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--red);border:0;transition:box-shadow .2s}
 .sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:0}
 .sl input:hover::-webkit-slider-thumb,.sl input:active::-webkit-slider-thumb{box-shadow:var(--glow)}
 .sl input:focus-visible{outline:none}
 .sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
-.pb{position:absolute;top:201px;width:132px;height:47px;border:1px solid var(--str);border-radius:7px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,text-shadow .2s}
-.pb:hover,.pb.on{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
-.rst{position:absolute;left:1660px;top:270px;height:40px;display:flex;align-items:center;gap:15px;padding:0 9px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
+.pb{position:absolute;top:168px;width:132px;height:56px;border:1px solid var(--str);border-radius:3px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,background-color .25s,text-shadow .2s}
+.pb:hover{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
+.pb.on{background:var(--red);border-color:var(--red);color:#fff;text-shadow:none}
+.pb:active{transform:scale(.97)}
+.rst{position:absolute;left:1579px;top:258px;width:281px;height:44px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
 .rst:hover{color:var(--red);text-shadow:var(--glow)}
+.rst svg{transition:transform .5s var(--out)}
 .rst:hover svg{transform:rotate(-200deg)}
-.rst svg{transition:transform .5s var(--ease)}
-.toast{position:fixed;left:50%;bottom:28px;z-index:5;transform:translate(-50%,20px);opacity:0;background:var(--bar);border:1px solid rgba(169,175,180,.4);padding:12px 20px;letter-spacing:.12em;font-size:14px;transition:.3s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:9;transform:translate(-50%,20px);opacity:0;background:var(--bar);border:1px solid rgba(169,175,180,.4);padding:12px 20px;letter-spacing:.12em;font-size:14px;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 <section class="scr" id="hallway" aria-label="Office hallway">
@@ -165,30 +183,99 @@ p,h1,h2{margin:0;font-weight:400}
     <img class="v off" id="imB" alt="">
 
     <div class="pnl off" id="pnl" aria-label="Adjust environment">
-      <p class="abs cap" style="left:56px;top:165px">ADJUST ENVIRONMENT</p>
-      <div class="hr" style="left:56px;top:197px;width:1443px"></div>
+      <p class="abs cap" style="left:61px;top:128px">ADJUST ENVIRONMENT</p>
+      <div class="hr" style="left:61px;top:169px;width:1436px"></div>
       <div id="sls"></div>
-      <div class="vr" style="left:519px;top:219px;height:90px"></div>
-      <div class="vr" style="left:1036px;top:219px;height:90px"></div>
-      <div class="vr" style="left:1552px;top:169px;height:136px"></div>
-      <p class="abs cap" style="left:1578px;top:165px">PRESETS</p>
-      <button class="pb" style="left:1578px" data-p="100,0,100">NORMAL</button>
+      <div class="vr" style="left:525px;top:197px;height:97px"></div>
+      <div class="vr" style="left:1037px;top:197px;height:97px"></div>
+      <div class="vr" style="left:1538px;top:126px;height:168px"></div>
+      <p class="abs cap" style="left:1579px;top:128px">PRESETS</p>
+      <button class="pb" style="left:1579px" data-p="100,0,100">NORMAL</button>
       <button class="pb" style="left:1728px" data-p="0,100,0">LIMINAL</button>
-      <div class="hr" style="left:1578px;top:265px;width:282px"></div>
-      <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
+      <div class="hr" style="left:1579px;top:245px;width:281px"></div>
+      <button class="rst" id="rst"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v5h5"/></svg>RESET</button>
     </div>
 
     <header class="bar">
-      <p class="abs logo" style="left:56px;top:47px" data-go="home"><b>LIMINAL</b> <span>SPACES</span></p>
-      <button class="lnk" style="left:1229px;top:57px" data-go="locations">LOCATIONS</button>
-      <button class="lnk" style="left:1383px;top:57px" id="about">ABOUT</button>
-      <div class="vr" style="left:1502px;top:29px;height:95px"></div>
-      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="32" height="27" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
-      <div class="vr" style="left:1602px;top:29px;height:95px"></div>
-      <button class="arr" style="left:1636px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
+      <p class="abs logo mid" style="left:61px" data-go="home"><b>LIMINAL</b> <span>SPACES</span></p>
+      <button class="lnk" style="left:1184px" data-go="locations">LOCATIONS</button>
+      <button class="lnk" style="left:1349px" id="about" aria-haspopup="dialog">ABOUT</button>
+      <div class="vr" style="left:1466px;top:20px;height:62px"></div>
+      <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="46" height="30" viewBox="0 0 46 30" fill="none"><path d="M1 6H45M1 15H45M1 24H45" stroke="currentColor" stroke-width="2.4"/><circle class="k k1" cx="12" cy="6" r="4"/><circle class="k k2" cx="27" cy="15" r="4"/><circle class="k k3" cx="37" cy="24" r="4"/></svg></button>
+      <div class="vr" style="left:1606px;top:20px;height:62px"></div>
+      <button class="arr" style="left:1640px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
       <p class="abs pnum">01 / 02</p>
-      <button class="arr" style="left:1828px" id="next" aria-label="Next location"><svg viewBox="0 0 23 23" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+      <button class="arr" style="left:1827px" id="next" aria-label="Next location"><svg viewBox="0 0 23 23" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
     </header>
+
+    <!-- ABOUT popup -->
+    <style>
+    .ab-wrap{position:absolute;inset:0;z-index:6;background:rgba(0,0,0,.28);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+    .ab-wrap.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+    .ab{position:absolute;left:283px;top:223px;width:1355px;height:588px;background:rgba(28,28,28,.97);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;translate:0 24px;scale:.97;transition:opacity .35s var(--out),translate .5s var(--out),scale .5s var(--out)}
+    .ab-wrap.on .ab{opacity:1;translate:0 0;scale:1}
+    .ab *{position:absolute;margin:0}
+    .ab .h{font-size:24px;letter-spacing:2.4px;white-space:nowrap}
+    .ab .ln{height:1px;background:rgba(169,175,180,.4)}
+    .ab .vl{width:1px;background:rgba(169,175,180,.4)}
+    .ab .big{font:400 42px/1.35 var(--disp);letter-spacing:.2em;white-space:nowrap}
+    .ab .big b{font-weight:400;color:var(--red);position:static}
+    .ab .tx{font-size:16px;line-height:19px;color:#e6e6e6}
+    .ab .num{font:400 40px/1 var(--disp);letter-spacing:.2em}
+    .ab .ttl{font-size:20px;font-weight:600;color:var(--red);letter-spacing:.3px;white-space:nowrap}
+    .ab .ar{width:25px;height:25px;color:#fff}
+    .ab .ic{width:38px;height:38px;color:#fff}
+    .ab .x{left:1293px;top:20px;width:44px;height:44px;display:grid;place-items:center;color:#fff;transition:color .2s,transform .3s var(--out),filter .2s}
+    .ab .x:hover{color:var(--red);transform:rotate(90deg);filter:drop-shadow(0 0 5px rgba(241,91,65,.8))}
+    .ab .x svg{position:static}
+    .ab .q{opacity:0}
+    .ab-wrap.on .q{animation:rise .6s var(--out) both;animation-delay:calc(.15s + var(--d,0) * .05s)}
+    .ab-wrap.on .ln.q,.ab-wrap.on .vl.q{animation-name:fadeIn}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    </style>
+    <div class="ab-wrap" id="abw">
+      <div class="ab" role="dialog" aria-modal="true" aria-labelledby="ab-title">
+        <p class="h q" id="ab-title" style="left:67px;top:31px;--d:0">ABOUT</p>
+        <button class="x" id="abx" aria-label="Close"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2"><path d="M1 1l20 20M21 1L1 21"/></svg></button>
+        <div class="ln q" style="left:67px;top:69px;width:1243px"></div>
+
+        <h2 class="big q" style="left:67px;top:110px;--d:1">WHAT ARE<br><b>LIMINAL</b> SPACES?</h2>
+        <p class="tx q" style="left:67px;top:241px;width:410px;--d:2">The term liminal comes from the Latin limen, meaning threshold. It originally described a transitional state between two stages of life or social identity.</p>
+        <p class="tx q" style="left:67px;top:326px;width:410px;--d:3">Today, it is also used to describe physical environments that feel familiar yet unusually empty, ambiguous, or disconnected from their expected purpose.</p>
+        <p class="h q" style="left:67px;top:423px;--d:4">ABOUT THIS PROJECT</p>
+        <p class="tx q" style="left:67px;top:462px;width:430px;--d:5">Liminal Spaces is an interactive exploration of how ordinary environments can feel unfamiliar. Adjust elements such as human presence, repetition, and lighting to see how each change affects the atmosphere of a space.</p>
+
+        <div class="vl q" style="left:552px;top:117px;height:406px"></div>
+
+        <p class="h q" style="left:606px;top:115px;--d:2">THREE STAGES OF TRANSITION</p>
+        <div class="ln q" style="left:606px;top:153px;width:710px"></div>
+        <p class="num q" style="left:606px;top:176px;--d:3">01</p>
+        <p class="ttl q" style="left:606px;top:225px;--d:3">SEPARATION</p>
+        <p class="tx q" style="left:606px;top:254px;width:150px;--d:3">Leaving a familiar state or identity.</p>
+        <svg class="ar q" style="left:803px;top:226px;--d:4" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
+        <p class="num q" style="left:860px;top:176px;--d:5">02</p>
+        <p class="ttl q" style="left:860px;top:225px;--d:5">LIMINALITY</p>
+        <p class="tx q" style="left:860px;top:254px;width:150px;--d:5">Existing between an old state and a new one.</p>
+        <svg class="ar q" style="left:1048px;top:226px;--d:6" viewBox="0 0 23 23"><use href="#arrow" transform="rotate(180 11.5 11.5)"/></svg>
+        <p class="num q" style="left:1105px;top:176px;--d:7">03</p>
+        <p class="ttl q" style="left:1105px;top:225px;--d:7">INCORPORATION</p>
+        <p class="tx q" style="left:1105px;top:254px;width:150px;--d:7">Entering a new state or identity.</p>
+
+        <p class="h q" style="left:606px;top:374px;--d:6">WHY SPACES FEEL LIMINAL</p>
+        <div class="ln q" style="left:606px;top:412px;width:710px"></div>
+        <svg class="ic q" style="left:611px;top:434px;--d:7" viewBox="0 0 38 38" fill="currentColor"><circle cx="19" cy="10" r="7.5"/><path d="M5 37c0-9 6-15 14-15s14 6 14 15z"/></svg>
+        <p class="ttl q" style="left:661px;top:430px;--d:7">ABSENCE</p>
+        <p class="tx q" style="left:661px;top:457px;width:140px;--d:7">A lack of people or activity.</p>
+        <div class="vl q" style="left:822px;top:437px;height:86px"></div>
+        <svg class="ic q" style="left:851px;top:432px;--d:8" viewBox="0 0 38 38" fill="currentColor"><path d="M19 2 36 10 19 18 2 10z"/><path d="M5 15.5 19 22l14-6.5 3 1.5-17 8-17-8z"/><path d="M5 22.5 19 29l14-6.5 3 1.5-17 8-17-8z"/></svg>
+        <p class="ttl q" style="left:900px;top:430px;--d:8">REPETITION</p>
+        <p class="tx q" style="left:900px;top:457px;width:140px;--d:8">Recurring architectural patterns.</p>
+        <div class="vl q" style="left:1063px;top:437px;height:86px"></div>
+        <svg class="ic q" style="left:1086px;top:432px;--d:9" viewBox="0 0 38 38" fill="currentColor"><path d="M19 2c-6.6 0-11 4.6-11 10.5 0 4 2.1 6.4 3.8 8.4 1.2 1.4 2.2 2.6 2.2 4.1v1h10v-1c0-1.5 1-2.7 2.2-4.1 1.7-2 3.8-4.4 3.8-8.4C30 6.6 25.6 2 19 2z"/><rect x="14" y="28" width="10" height="3" rx="1"/><rect x="15" y="32.5" width="8" height="3" rx="1.5"/></svg>
+        <p class="ttl q" style="left:1129px;top:430px;--d:9">LIGHTING</p>
+        <p class="tx q" style="left:1129px;top:457px;width:150px;--d:9">Unusual or uniform lighting that feels artificial.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -212,12 +299,15 @@ fit();addEventListener('resize',fit);
 
 /* ---------- sliders (positions from the Figma header component) ---------- */
 const SL=[
-  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100],x:56,y:219},
-  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100],x:572,y:219},
-  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100],x:1088,y:213}
+  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100],x:61,
+   tip:"People and everyday objects help establish a space\u2019s purpose. Removing them makes the hallway feel less active and familiar, drawing attention to its empty architecture."},
+  {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100],x:574,
+   tip:"Repeated architectural elements, such as lights, walls, and doorways, can make different sections of a space look similar. Without familiar objects breaking up these patterns, repetition becomes more noticeable."},
+  {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100],x:1086,
+   tip:"Lighting affects how we perceive an environment. Unusual brightness, dim areas, or overly uniform illumination can make an otherwise familiar space feel artificial or unsettling."}
 ];
-$('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px;top:${s.y}px">
-  <span class="nm" id="n-${s.id}">${s.name}</span><span class="pc" id="p-${s.id}">0%</span>
+$('#sls').innerHTML=SL.map(s=>`<div class="sl" style="left:${s.x}px">
+  <span class="nm"><span id="n-${s.id}">${s.name}</span><button class="inf" aria-label="About ${s.name}" aria-describedby="t-${s.id}"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="9" cy="9" r="8.2"/><path d="M9 7.6v5.6" stroke-width="1.6"/><circle cx="9" cy="5" r=".6" fill="currentColor"/></svg><span class="tip" role="tooltip" id="t-${s.id}">${s.tip}</span></button></span><span class="pc" id="p-${s.id}">0%</span>
   <input type="range" id="s-${s.id}" min="0" max="100" step="0.1" value="0" aria-labelledby="n-${s.id}">
   <span class="lo">${s.lo}</span><span class="hi">${s.hi}</span></div>`).join('');
 
@@ -274,12 +364,23 @@ $('#rst').addEventListener('click',()=>setAll([0,0,0]));
 
 /* panel slides up behind the bar, like the header's Slider_Off variant */
 const tog=$('#tog'),pnl=$('#pnl');
-tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);pnl.classList.toggle('off',!on);});
+function setPanel(on){tog.setAttribute('aria-pressed',on);pnl.classList.toggle('off',!on);}
+tog.addEventListener('click',()=>{if(abw.classList.contains('on'))about(false);setPanel(tog.getAttribute('aria-pressed')!=='true');});
 
 /* ---------- toast ---------- */
 const toast=$('#toast');let tt;
 function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200);}
-$('#about').addEventListener('click',()=>say('ABOUT is not built yet'));
+const abw=$('#abw'),abBtn=$('#about');
+let panelWas=false;
+function about(open){if(open===abw.classList.contains('on'))return;
+  if(open){panelWas=!pnl.classList.contains('off');setPanel(false);}else if(panelWas)setPanel(true);
+  abw.classList.toggle('on',open);abBtn.classList.toggle('cur',open);if(open)$('#abx').focus({preventScroll:true});else abBtn.focus({preventScroll:true});}
+abBtn.addEventListener('click',()=>about(!abw.classList.contains('on')));
+$('#abx').addEventListener('click',()=>about(false));
+abw.addEventListener('click',e=>{if(e.target===abw)about(false);});
+/* info tooltips: hover on desktop, tap on touch */
+$$('.inf').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const o=b.classList.contains('open');$$('.inf.open').forEach(x=>x.classList.remove('open'));if(!o)b.classList.add('open');}));
+document.addEventListener('click',()=>$$('.inf.open').forEach(x=>x.classList.remove('open')));
 
 /* ---------- routing with fades ---------- */
 let cur='',first=true;
@@ -292,7 +393,7 @@ function route(){
   SCREENS.forEach(id=>$('#'+id).classList.toggle('on',id===r));
   if(r==='home'){const a=$('#home .art');if(first)replay(a,'play');else a.classList.remove('play');}
   if(r==='locations')replay($('#locations .art'),'in');
-  if(r==='hallway')show(hallSrc());
+  if(r==='hallway')show(hallSrc());else about(false);
   first=false;
 }
 const go=r=>{location.hash=r;};
@@ -303,7 +404,7 @@ document.addEventListener('click',e=>{
   else go(t.dataset.go);
 });
 $('#next').addEventListener('click',()=>go('suburban'));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&cur==='suburban')history.back();});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(abw.classList.contains('on'))about(false);else if(cur==='suburban')history.back();});
 addEventListener('hashchange',route);
 route();
 
