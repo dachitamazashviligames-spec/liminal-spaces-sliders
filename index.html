@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v6">
+<meta name="build" content="street-v1">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Liminal Spaces Hallway Sliders</title>
-<meta name="claude:search" content="The interactive slider panel for a liminal-spaces prototype: three draggable sliders for human presence, repetition and lighting over an office hallway photo that crossfades to match, with presets, reset and hover descriptions. Made to sit under a Figma header.">
+<title>Liminal Spaces Suburban Street Sliders</title>
+<meta name="claude:search" content="The interactive slider panel for a liminal-spaces prototype: three draggable sliders for human presence, repetition and lighting over a suburban street photo that crossfades to match, with presets, reset and hover descriptions. Made to sit under a Figma header.">
 <link rel="stylesheet" href="https://use.typekit.net/ovl8ilb.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* Code layer for the Figma file: everything below the 152px Figma header bar.
+/* Code layer for the Figma file (suburban street): everything below the 152px Figma header bar.
    Artboard is 1920x928 (1080 - 152); coordinates follow the Figma Header component (Slider_On) minus 152. */
 @font-face{font-family:"Ludd Local";src:url("fonts/Ludd.woff2") format("woff2"),local("Ludd 1.5");font-display:block}
-:root{color-scheme:dark;--red:#f15b41;--mut:#a9afb4;--str:#797e82;
+:root{color-scheme:dark;--acc:#4ded45;--mut:#a9afb4;--str:#797e82;
 --txt:"bahnschrift","Bahnschrift",Barlow,"Helvetica Neue",Arial,sans-serif;
---glow:0 0 13px rgba(241,91,65,.7),0 0 5px #f15b41;--out:cubic-bezier(.16,1,.3,1)}
+--glow:0 0 13px rgba(77,237,69,.7),0 0 5px #4ded45;--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:transparent;overflow:hidden}
 body{color:#fff;font:400 16px/normal var(--txt)}
@@ -32,10 +32,10 @@ img.v.off{opacity:0}
 .tab{position:absolute;left:1525px;top:181px;width:52px;height:40px;display:grid;place-items:center;background:#1c1c1c;border:0;outline:none;border-radius:0 0 8px 8px;color:#f5f5f5;transition:color .25s,filter .25s,opacity .3s}
 .tab.gone{opacity:0;pointer-events:none}
 .tab .k{transition:transform .45s var(--out)}
-.tab:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
+.tab:hover{color:var(--acc);filter:drop-shadow(0 0 6px rgba(77,237,69,.6))}
 .tab:hover .k1{transform:translateY(-7px)}.tab:hover .k2{transform:translateY(9px)}.tab:hover .k3{transform:translateY(-6px)}
 .tab:active{transform:scale(.92)}
-.tab[aria-expanded=true]{color:var(--red)}
+.tab[aria-expanded=true]{color:var(--acc)}
 .tab:focus{outline:none}
 .vr{position:absolute;width:1px;background:rgba(169,175,180,.45)}
 .hr{position:absolute;height:1px;background:rgba(169,175,180,.45)}
@@ -43,7 +43,7 @@ img.v.off{opacity:0}
 .sl{position:absolute;width:411px;height:91px}
 .sl .nm,.sl .pc,.sl .lo,.sl .hi{position:absolute;font-size:20px;letter-spacing:4px;white-space:nowrap}
 .sl .nm{left:0;top:0;display:flex;align-items:center;gap:6px}
-.sl .pc{right:1px;top:0;color:var(--red);font-variant-numeric:tabular-nums}
+.sl .pc{right:1px;top:0;color:var(--acc);font-variant-numeric:tabular-nums}
 .sl .lo{left:0;top:67px;color:var(--mut)}
 .sl .hi{right:1px;top:67px;color:var(--mut)}
 .inf{position:relative;width:22px;height:22px;display:grid;place-items:center;color:var(--mut);cursor:default;transition:color .2s}
@@ -55,18 +55,18 @@ img.v.off{opacity:0}
 .inf:hover .tip{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .25s var(--out),translate .35s var(--out),scale .35s var(--out)}
 .sl input{position:absolute;left:-10px;top:26px;width:431px;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;touch-action:none;--p:0%}
 .sl input:active{cursor:grabbing}
-.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
-.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--p),rgba(169,175,180,.35) var(--p))}
-.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--red);border:0;transition:box-shadow .2s}
-.sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:0}
+.sl input::-webkit-slider-runnable-track{height:3px;margin:0 10px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p),rgba(169,175,180,.35) var(--p))}
+.sl input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--p),rgba(169,175,180,.35) var(--p))}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--acc);border:0;transition:box-shadow .2s}
+.sl input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:0}
 .sl input:hover::-webkit-slider-thumb,.sl input:active::-webkit-slider-thumb{box-shadow:var(--glow)}
 .sl input:focus-visible{outline:none}
 .sl input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #fff}
 .pb{position:absolute;top:49px;width:132px;height:47px;border:1px solid var(--str);border-radius:7px;font-size:16px;letter-spacing:3.2px;color:var(--mut);padding-left:3.2px;transition:color .2s,border-color .2s,text-shadow .2s}
-.pb:hover,.pb.on{color:var(--red);border-color:var(--red);text-shadow:var(--glow)}
+.pb:hover,.pb.on{color:var(--acc);border-color:var(--acc);text-shadow:var(--glow)}
 .pb:active{transform:scale(.97)}
 .rst{position:absolute;left:1659px;top:117px;height:40px;display:flex;align-items:center;gap:15px;padding:0 10px;font-size:16px;letter-spacing:3.2px;color:var(--mut);transition:color .2s,text-shadow .2s}
-.rst:hover{color:var(--red);text-shadow:var(--glow)}
+.rst:hover{color:var(--acc);text-shadow:var(--glow)}
 .rst svg{transition:transform .5s var(--out)}
 .rst:hover svg{transform:rotate(-200deg)}
 .ico,.abt{display:none}
@@ -84,10 +84,10 @@ img.v.off{opacity:0}
 /* ABOUT link copy: an 82x39 box, glyphs outlined from the Figma ABOUT component */
 .abt svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .abt .g{fill:#fff;transition:fill .25s ease-out,filter .25s ease-out}
-.abt .u{fill:var(--red);opacity:0;transform-box:view-box;transform-origin:41px 32px;transform:scaleX(0);transition:transform .25s ease-out,opacity 0s .25s}
-.abt.hov .g{fill:var(--red);filter:drop-shadow(0 0 6.5px rgba(241,91,65,.7)) drop-shadow(0 0 2.5px #f15b41)}
+.abt .u{fill:var(--acc);opacity:0;transform-box:view-box;transform-origin:41px 32px;transform:scaleX(0);transition:transform .25s ease-out,opacity 0s .25s}
+.abt.hov .g{fill:var(--acc);filter:drop-shadow(0 0 6.5px rgba(77,237,69,.7)) drop-shadow(0 0 2.5px #4ded45)}
 .abt.hov .u{opacity:1;transform:scaleX(1);transition:transform .25s ease-out,opacity 0s}
-.abt.cur .g{fill:var(--red)}
+.abt.cur .g{fill:var(--acc)}
 .abt.hov:active .u{transform:scaleX(.742);transition-duration:.1s}
 .abt:focus{outline:none}
 /* ---- About popup: layout from the Figma About_Panel (panel at 288,294 minus the 152px header) ---- */
@@ -102,23 +102,23 @@ img.v.off{opacity:0}
 .ab .hd{height:43px;border-bottom:1px solid rgba(169,175,180,.4)}
 .ab .h22{left:0;top:0;font:350 22px/normal var(--txt);letter-spacing:.12em;color:#fff}
 .ab .ttl{font:400 40px/1.08 "Ludd Local",sans-serif;letter-spacing:.16em;color:#fff}
-.ab .ttl b{font-weight:400;color:var(--red)}
+.ab .ttl b{font-weight:400;color:var(--acc)}
 .ab .tx{width:416px;white-space:normal;font:300 16px/1.5 var(--txt);color:#e6e6e6}
 .ab .bar{font-family:Barlow,var(--txt)}
 .ab .num{left:0;top:0;font:400 36px/normal "Ludd Local",sans-serif;letter-spacing:.2em;color:#fff}
-.ab .st{left:0;top:59px;font:350 19px/normal var(--txt);letter-spacing:.03em;color:var(--red)}
+.ab .st{left:0;top:59px;font:350 19px/normal var(--txt);letter-spacing:.03em;color:var(--acc)}
 .ab .sd{left:0;top:90px;width:181px;white-space:normal;font:300 15px/1.5 var(--txt);color:#e6e6e6}
 .ab .ar{left:0;top:52px;width:24px;height:24px;color:#fff}
-.ab .wt{left:56px;top:4px;font:600 19px/normal var(--txt);letter-spacing:.03em;color:var(--red)}
+.ab .wt{left:56px;top:4px;font:600 19px/normal var(--txt);letter-spacing:.03em;color:var(--acc)}
 .ab .wd{left:56px;top:35px;white-space:normal;font:300 15px/1.5 var(--txt);color:#e6e6e6}
 .ab .ic{color:#fff}
 .ab .lb{border-left:1px solid rgba(169,175,180,.4)}
 .ico svg{width:32px;height:27px}
 .ico .k{transition:transform .45s var(--out)}
-.ico:hover,html.icon-mode .ico:hover{color:var(--red);filter:drop-shadow(0 0 6px rgba(241,91,65,.6))}
+.ico:hover,html.icon-mode .ico:hover{color:var(--acc);filter:drop-shadow(0 0 6px rgba(77,237,69,.6))}
 .ico:hover .k1{transform:translateY(-7px)}.ico:hover .k2{transform:translateY(9px)}.ico:hover .k3{transform:translateY(-6px)}
 .ico:active svg{transform:scale(.92)}
-html.icon-mode .ico[aria-pressed=true]{color:var(--red)}
+html.icon-mode .ico[aria-pressed=true]{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -174,18 +174,18 @@ const MODE=!small?'main':(innerWidth/innerHeight>=1.5?'about':'icon');
 const ICON=MODE==='icon';
 if(small)document.documentElement.classList.add(MODE+'-mode');
 /* the small copy in the header and the big copy talk over a shared channel (same origin) */
-let bc=null;try{bc=new BroadcastChannel('liminal-panel');}catch(e){}
+let bc=null;try{bc=new BroadcastChannel('liminal-street-panel');}catch(e){}
 /* one route only: BroadcastChannel, or localStorage events where it's missing */
-const send=m=>{if(bc){try{bc.postMessage(m);}catch(e){}return;}try{localStorage.setItem('liminal-panel',JSON.stringify({...m,t:Date.now()+Math.random()}));}catch(e){}};
-const onMsg=fn=>{if(bc){bc.onmessage=e=>fn(e.data);return;}addEventListener('storage',e=>{if(e.key==='liminal-panel'&&e.newValue){try{fn(JSON.parse(e.newValue));}catch(_){}}});};
+const send=m=>{if(bc){try{bc.postMessage(m);}catch(e){}return;}try{localStorage.setItem('liminal-street-panel',JSON.stringify({...m,t:Date.now()+Math.random()}));}catch(e){}};
+const onMsg=fn=>{if(bc){bc.onmessage=e=>fn(e.data);return;}addEventListener('storage',e=>{if(e.key==='liminal-street-panel'&&e.newValue){try{fn(JSON.parse(e.newValue));}catch(_){}}});};
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/928));
 fit();addEventListener('resize',fit);
 
 const SL=[
-  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,33,66,100],x:56,y:67,
-   tip:"People and everyday objects help establish a space’s purpose. Removing them makes the hallway feel less active and familiar, drawing attention to its empty architecture."},
+  {id:'h',name:'Human Presence',lo:'Empty',hi:'Occupied',stops:[0,50,100],x:56,y:67,
+   tip:"People and everyday objects help establish a space’s purpose. Removing them makes the street feel less active and familiar, drawing attention to its empty architecture."},
   {id:'r',name:'Repetition',lo:'Normal',hi:'Excessive',stops:[0,50,100],x:572,y:67,
-   tip:"Repeated architectural elements, such as lights, walls, and doorways, can make different sections of a space look similar. Without familiar objects breaking up these patterns, repetition becomes more noticeable."},
+   tip:"Repeated architectural elements, such as houses, driveways, and street lamps, can make different parts of a street look the same. Without familiar objects breaking up these patterns, repetition becomes more noticeable."},
   {id:'l',name:'Lighting',lo:'Dim',hi:'Bright',stops:[0,50,100],x:1088,y:61,
    tip:"Lighting affects how we perceive an environment. Unusual brightness, dim areas, or overly uniform illumination can make an otherwise familiar space feel artificial or unsettling."}
 ];
@@ -210,13 +210,13 @@ function show(src){
     [front,back]=[back,front];shown=src;
   });
 }
-const hallSrc=()=>`img/${key()}.webp`;
+const imgSrc=()=>`img/${key()}.webp`;
 function paint(s,raw){
   const el=$('#s-'+s.id);el.value=raw;el.style.setProperty('--p',raw+'%');
   const st=nearest(raw,s.stops);
   el.setAttribute('aria-valuetext',st+'%');
   $('#p-'+s.id).textContent=st+'%';
-  if(val[s.id]!==st){val[s.id]=st;show(hallSrc());syncPresets();try{localStorage.setItem('liminal-vals',JSON.stringify(val));}catch(e){}}
+  if(val[s.id]!==st){val[s.id]=st;show(imgSrc());syncPresets();try{localStorage.setItem('liminal-street-vals',JSON.stringify(val));}catch(e){}}
 }
 function snap(s,to){
   cancelAnimationFrame(tw[s.id]);
@@ -224,7 +224,7 @@ function snap(s,to){
   const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-(1-k)**3;paint(s,from+(to-from)*e);if(k<1)tw[s.id]=requestAnimationFrame(step);};
   tw[s.id]=requestAnimationFrame(step);
 }
-let saved=null;try{saved=JSON.parse(localStorage.getItem('liminal-vals')||'null');}catch(e){}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('liminal-street-vals')||'null');}catch(e){}
 for(const s of SL){
   const el=$('#s-'+s.id);
   el.addEventListener('input',()=>{cancelAnimationFrame(tw[s.id]);paint(s,+el.value);});
@@ -285,7 +285,7 @@ if(MODE==='icon'){
   send({type:'ping'});
 }
 if(MODE==='main'){
-show(hallSrc());
+show(imgSrc());
 const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
 (async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
 }
