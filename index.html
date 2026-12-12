@@ -59,9 +59,11 @@ p,h1,h2{margin:0;font-weight:400}
 .enter:hover i,.enter:focus-visible i{width:161px}
 .enter:active{font-size:45px;text-shadow:none}
 .enter:active i{width:105px}
-.play .h-lim{animation:lim .95s var(--out) .15s both}
-.play .h-spa span{animation:spa .6s var(--out) both;animation-delay:calc(.72s + var(--i) * .05s)}
-.play .enter{animation:entO .55s var(--out) 1.3s both}
+/* the intro waits a second after the page loads before it starts */
+#home{--wait:1s}
+.play .h-lim{animation:lim .95s var(--out) calc(var(--wait) + .15s) both}
+.play .h-spa span{animation:spa .6s var(--out) both;animation-delay:calc(var(--wait) + .72s + var(--i) * .05s)}
+.play .enter{animation:entO .55s var(--out) calc(var(--wait) + 1.3s) both}
 @keyframes lim{0%{opacity:0;filter:blur(15px);translate:-47px -1.868px}55%{opacity:1}100%{opacity:1;filter:blur(0);translate:-47px -229px}}
 @keyframes spa{0%{opacity:0;filter:blur(5px);transform:translateX(-22px)}100%{opacity:1;filter:blur(0);transform:none}}
 @keyframes entO{0%{opacity:0;translate:0 10px}100%{opacity:1;translate:0 0}}
