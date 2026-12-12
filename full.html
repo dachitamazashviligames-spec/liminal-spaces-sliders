@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liminal Spaces</title>
-<meta name="claude:search" content="An interactive prototype for a liminal-spaces explorer. An animated title screen leads to a location picker with an office hallway and a suburban street; in the hallway, three draggable sliders for human presence, repetition and lighting change the full-screen photo. Dark header bar, red and white wordmark, glowing hover states, presets and reset.">
+<meta name="claude:search" content="An interactive prototype for a liminal-spaces explorer. An animated title screen leads to a location picker with an office hallway and a suburban street; in both locations, three draggable sliders for human presence, repetition and lighting change the full-screen photo (orange for the hallway, green for the street). Dark header bar, red and white wordmark, glowing hover states, presets and reset.">
 <link rel="stylesheet" href="https://use.typekit.net/ovl8ilb.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&display=swap" rel="stylesheet">
@@ -174,11 +174,30 @@ p,h1,h2{margin:0;font-weight:400}
 .rst:hover svg{transform:rotate(-200deg)}
 .toast{position:fixed;left:50%;bottom:28px;z-index:9;transform:translate(-50%,20px);opacity:0;background:var(--bar);border:1px solid rgba(169,175,180,.4);padding:12px 20px;letter-spacing:.12em;font-size:14px;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* the street uses the same page in green (#4ded45): the accent variables are swapped on the section */
+#hallway.street{--red:var(--grn);--glow:0 0 13px rgba(77,237,69,.7),0 0 5px #4ded45}
+#hallway.street .tog:hover{filter:drop-shadow(0 0 6px rgba(77,237,69,.6))}
+#hallway.street .arr:not([disabled]):hover{filter:drop-shadow(0 0 5px #4ded45) drop-shadow(0 0 10px rgba(77,237,69,.6))}
+/* location title: plays each time a location opens, then gets out of the way */
+.loc{position:absolute;left:0;bottom:0;width:1920px;height:420px;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))}
+.loc .lk{position:absolute;left:56px;bottom:152px;font-size:16px;letter-spacing:4.8px;color:var(--mut);white-space:nowrap}
+.loc .lk b{font-weight:400;color:var(--red)}
+.loc .ln{position:absolute;left:52px;bottom:74px;font:400 64px/1 var(--disp);letter-spacing:.16em;color:#fff;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.loc .lu{position:absolute;left:56px;bottom:52px;width:88px;height:3px;background:var(--red);transform-origin:0 50%}
+.loc.go{animation:locFade 4.6s ease both}
+.loc.go .lk{animation:locUp .9s var(--out) .25s both}
+.loc.go .ln{animation:locIn 1.5s var(--out) .4s both}
+.loc.go .lu{animation:locLine 1s var(--out) .95s both}
+@keyframes locFade{0%{opacity:0}9%{opacity:1}76%{opacity:1}100%{opacity:0}}
+@keyframes locUp{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes locIn{from{opacity:0;letter-spacing:.42em;filter:blur(6px)}to{opacity:1;letter-spacing:.16em;filter:blur(0)}}
+@keyframes locLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 <section class="scr" id="hallway" aria-label="Office hallway">
   <div class="art hw">
     <img class="v" id="imA" alt="">
     <img class="v off" id="imB" alt="">
+    <div class="loc" id="loc" aria-hidden="true"><p class="lk">LOCATION <b id="loc-n">01</b> / 02</p><p class="ln" id="loc-t">OFFICE HALLWAY</p><span class="lu"></span></div>
 
     <div class="pnl off" id="pnl" aria-label="Adjust environment">
       <p class="abs cap" style="left:61px;top:128px">ADJUST ENVIRONMENT</p>
@@ -201,8 +220,8 @@ p,h1,h2{margin:0;font-weight:400}
       <div class="vr" style="left:1466px;top:20px;height:62px"></div>
       <button class="tog" id="tog" aria-pressed="false" aria-controls="pnl" title="Show or hide controls"><svg width="32" height="27" viewBox="0 0 32 27" fill="none" stroke-width="3"><path d="M5.5 0V27M16 0V27M26.5 0V27" stroke="currentColor"/><g class="k k1"><path d="M5.5 12.5V14.5" stroke="#1c1c1c" stroke-width="4"/><path d="M0 16H11" stroke="currentColor"/></g><g class="k k2"><path d="M16 10V12" stroke="#1c1c1c" stroke-width="4"/><path d="M10.5 8.5H21.5" stroke="currentColor"/></g><g class="k k3"><path d="M26.5 15V17" stroke="#1c1c1c" stroke-width="4"/><path d="M21 18.5H32" stroke="currentColor"/></g></svg></button>
       <div class="vr" style="left:1606px;top:20px;height:62px"></div>
-      <button class="arr" style="left:1640px" id="prev" aria-label="Previous location" disabled><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
-      <p class="abs pnum">01 / 02</p>
+      <button class="arr" style="left:1640px" id="prev" aria-label="Previous location"><svg viewBox="0 0 23 23"><use href="#arrow"/></svg></button>
+      <p class="abs pnum" id="pnum">01 / 02</p>
       <button class="arr" style="left:1827px" id="next" aria-label="Next location"><svg viewBox="0 0 23 23" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
     </header>
 
@@ -272,9 +291,6 @@ p,h1,h2{margin:0;font-weight:400}
 </section>
 
 <!-- ================= SUBURBAN (image only, as in Figma; Esc or Back returns) ================= -->
-<section class="scr" id="suburban" aria-label="Suburban street">
-  <div class="art"><img class="bg" src="img/suburban.webp" alt="Suburban street"></div>
-</section>
 
 <div class="toast" id="toast" role="status"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="arrow" fill="currentColor"><path d="M22.0602 0.97L21.6202 0C18.9402 1.25333 16.6135 2.34 14.6402 3.26C14.4402 3.35 14.2502 3.51 14.0902 3.68C13.9302 3.87 13.8102 4.07 13.7402 4.3C13.6702 4.53 13.6302 4.76 13.6502 5.01C13.6502 5.26 13.7002 5.48 13.7902 5.68L14.2502 6.64L21.1802 3.41C21.4102 3.31 21.6102 3.16 21.7702 2.97C21.9302 2.77 22.0502 2.56 22.1302 2.33C22.2102 2.11 22.2502 1.87 22.2302 1.63C22.2102 1.38 22.1602 1.16 22.0602 0.97Z"/><path d="M11.21 15.16C11.28 15.39 11.32 15.64 11.3 15.87C11.3 16.12 11.24 16.35 11.15 16.55L10.7 17.52C8.34667 16.42 6.23333 15.4333 4.36 14.56C2.38 13.63 1.28 13.12 1.05 13.02C0.72 12.89 0.47 12.67 0.29 12.36C0.11 12.05 0.02 11.71 0 11.34V11.28C0.02 10.91 0.11 10.57 0.29 10.26C0.47 9.95001 0.72 9.73001 1.05 9.60001C1.28 9.50001 2.38 8.99001 4.36 8.06001C6.24 7.19334 8.35333 6.20667 10.7 5.10001L11.15 6.07001C11.24 6.27001 11.3 6.50001 11.3 6.75001C11.32 6.98001 11.28 7.23001 11.21 7.46001C11.14 7.69001 11.02 7.89001 10.86 8.06001C10.7 8.25001 10.5 8.39001 10.3 8.49001L4.26 11.31L10.3 14.13C10.5 14.23 10.7 14.37 10.86 14.56C11.02 14.73 11.14 14.93 11.21 15.16Z"/><path d="M22.1302 20.29C22.0502 20.06 21.9302 19.85 21.7702 19.65C21.6102 19.46 21.4102 19.31 21.1802 19.21L14.2502 15.98L13.7902 16.94C13.7002 17.14 13.6502 17.36 13.6502 17.61C13.6302 17.86 13.6702 18.09 13.7402 18.32C13.8102 18.55 13.9302 18.75 14.0902 18.94C14.2502 19.11 14.4402 19.27 14.6402 19.36C16.6068 20.28 18.9335 21.3667 21.6202 22.62L22.0602 21.65C22.1602 21.46 22.2102 21.24 22.2302 20.99C22.2502 20.75 22.2102 20.51 22.1302 20.29Z"/></g></defs></svg>
@@ -284,6 +300,18 @@ p,h1,h2{margin:0;font-weight:400}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SCREENS=['home','locations','hallway','suburban'];
+/* both locations use the one slider page (#hallway); the street swaps in its images, stops and green accent */
+const SECTION={home:'home',locations:'locations',hallway:'hallway',suburban:'hallway'};
+const PLACES={
+  hallway:{n:'01',name:'OFFICE HALLWAY',label:'Office hallway',dir:'img/',h:[0,33,66,100],store:'liminal-hallway-vals',
+    tipH:"People and everyday objects help establish a space\u2019s purpose. Removing them makes the hallway feel less active and familiar, drawing attention to its empty architecture.",
+    tipR:"Repeated architectural elements, such as lights, walls, and doorways, can make different sections of a space look similar. Without familiar objects breaking up these patterns, repetition becomes more noticeable."},
+  suburban:{n:'02',name:'SUBURBAN STREET',label:'Suburban street',dir:'img/street/',h:[0,50,100],store:'liminal-street-vals',
+    tipH:"People and everyday objects help establish a space\u2019s purpose. Removing them makes the street feel less active and familiar, drawing attention to its empty architecture.",
+    tipR:"Repeated architectural elements, such as houses, driveways, and street lamps, can make different parts of a street look the same. Without familiar objects breaking up these patterns, repetition becomes more noticeable."}
+};
+const ORDER=['hallway','suburban'];
+let place='hallway';
 
 /* ---------- fit the 1920x1080 artboards to the window ---------- */
 const fit=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
@@ -320,14 +348,14 @@ function show(src){
     [front,back]=[back,front];shown=src;
   });
 }
-const hallSrc=()=>`img/${key()}.webp`;
+const hallSrc=()=>`${PLACES[place].dir}${key()}.webp`;
 
 function paint(s,raw){
   const el=$('#s-'+s.id);el.value=raw;el.style.setProperty('--p',raw+'%');
   const st=nearest(raw,s.stops);
   el.setAttribute('aria-valuetext',st+'%');
   $('#p-'+s.id).textContent=st+'%';
-  if(val[s.id]!==st){val[s.id]=st;show(hallSrc());syncPresets();}
+  if(val[s.id]!==st){val[s.id]=st;show(hallSrc());syncPresets();try{localStorage.setItem(PLACES[place].store,JSON.stringify(val));}catch(e){}}
 }
 function snap(s,to){
   cancelAnimationFrame(tw[s.id]);
@@ -348,6 +376,32 @@ for(const s of SL){
   });
   paint(s,0);
 }
+/* switch the slider page to a location: its stops, tips, saved values, counter, title and accent */
+const sec=$('#hallway');
+function setPlace(r){
+  place=r;const P=PLACES[r],i=ORDER.indexOf(r);
+  sec.classList.toggle('street',r==='suburban');sec.setAttribute('aria-label',P.label);
+  SL[0].stops=P.h;$('#t-h').textContent=P.tipH;$('#t-r').textContent=P.tipR;
+  let sv=null;try{sv=JSON.parse(localStorage.getItem(P.store)||'null');}catch(e){}
+  for(const s of SL){cancelAnimationFrame(tw[s.id]);const v=sv&&s.stops.includes(sv[s.id])?sv[s.id]:0;val[s.id]=v;paint(s,v);}
+  syncPresets();
+  $('#pnum').textContent=`${P.n} / 02`;$('#loc-n').textContent=P.n;$('#loc-t').textContent=P.name;
+  $('#prev').disabled=i===0;$('#next').disabled=i===ORDER.length-1;
+}
+/* location title: plays when a location opens and its render is up; any interaction fades it early */
+const loc=$('#loc');let introT=0;
+function intro(){
+  clearTimeout(introT);const r=place;
+  load(hallSrc()).then(()=>{if(cur!==r)return;introT=setTimeout(()=>{if(cur!==r)return;
+    loc.style.transition='';loc.style.opacity='';loc.classList.remove('go');void loc.offsetWidth;loc.classList.add('go');},250);});
+}
+function introOut(){
+  clearTimeout(introT);
+  if(!loc.classList.contains('go'))return;
+  loc.style.opacity=getComputedStyle(loc).opacity;loc.classList.remove('go');void loc.offsetWidth;
+  loc.style.transition='opacity .35s ease';loc.style.opacity='0';
+}
+sec.addEventListener('pointerdown',introOut);
 const pbs=$$('[data-p]');
 function syncPresets(){pbs.forEach(b=>b.classList.toggle('on',b.dataset.p===`${val.h},${val.r},${val.l}`));}
 const setAll=a=>SL.forEach((s,i)=>snap(s,a[i]));
@@ -356,7 +410,7 @@ $('#rst').addEventListener('click',()=>setAll([0,0,0]));
 
 /* panel slides up behind the bar, like the header's Slider_Off variant */
 const tog=$('#tog'),pnl=$('#pnl');
-function setPanel(on){tog.setAttribute('aria-pressed',on);pnl.classList.toggle('off',!on);}
+function setPanel(on){if(on)introOut();tog.setAttribute('aria-pressed',on);pnl.classList.toggle('off',!on);}
 tog.addEventListener('click',()=>{if(abw.classList.contains('on'))about(false);setPanel(tog.getAttribute('aria-pressed')!=='true');});
 
 /* ---------- toast ---------- */
@@ -365,7 +419,7 @@ function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt)
 const abw=$('#abw'),abBtn=$('#about');
 let panelWas=false;
 function about(open){if(open===abw.classList.contains('on'))return;
-  if(open){panelWas=!pnl.classList.contains('off');setPanel(false);}else if(panelWas)setPanel(true);
+  if(open){introOut();panelWas=!pnl.classList.contains('off');setPanel(false);}else if(panelWas)setPanel(true);
   abw.classList.toggle('on',open);abBtn.classList.toggle('cur',open);if(!open)abBtn.focus({preventScroll:true});}
 abBtn.addEventListener('click',()=>about(!abw.classList.contains('on')));
 abw.addEventListener('click',e=>{if(e.target===abw)about(false);});
@@ -377,11 +431,12 @@ function route(){
   let r=location.hash.slice(1)||'home';
   if(!SCREENS.includes(r))r='home';
   if(r===cur)return;
-  cur=r;
-  SCREENS.forEach(id=>$('#'+id).classList.toggle('on',id===r));
+  const was=cur;cur=r;
+  ['home','locations','hallway'].forEach(id=>$('#'+id).classList.toggle('on',id===SECTION[r]));
   if(r==='home'){const a=$('#home .art');if(first)replay(a,'play');else a.classList.remove('play');}
   if(r==='locations')replay($('#locations .art'),'in');
-  if(r==='hallway')show(hallSrc());else about(false);
+  if(PLACES[r]){if(r!==place||!was)setPlace(r);show(hallSrc());intro();preloadPlace(r);}
+  else{about(false);introOut();}
   first=false;
 }
 const go=r=>{location.hash=r;};
@@ -391,15 +446,21 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('logo')){replay(t,'zap');setTimeout(()=>go(t.dataset.go),180);}
   else go(t.dataset.go);
 });
-$('#next').addEventListener('click',()=>go('suburban'));
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(abw.classList.contains('on'))about(false);else if(cur==='suburban')history.back();});
+const step=d=>{const j=ORDER.indexOf(place)+d;if(ORDER[j])go(ORDER[j]);};
+$('#prev').addEventListener('click',()=>step(-1));
+$('#next').addEventListener('click',()=>step(1));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&abw.classList.contains('on'))about(false);});
+/* ---------- preload: the location you're in first, four renders at a time ---------- */
+const queued={};let pq=Promise.resolve();
+function preloadPlace(r){
+  if(queued[r])return;queued[r]=1;const P=PLACES[r],keys=[];
+  for(const h of P.h)for(const x of SL[1].stops)for(const l of SL[2].stops)keys.push(`${P.dir}${h}-${x}-${l}.webp`);
+  pq=pq.then(async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));});
+}
 addEventListener('hashchange',route);
 route();
-
-/* ---------- preload ---------- */
-const keys=[];for(const h of SL[0].stops)for(const r of SL[1].stops)for(const l of SL[2].stops)keys.push(`img/${h}-${r}-${l}.webp`);
-['img/select-bg.webp','img/card-hallway.webp','img/card-suburban.webp','img/suburban.webp'].forEach(load);
-(async()=>{for(let i=0;i<keys.length;i+=4)await Promise.all(keys.slice(i,i+4).map(load));})();
+['img/select-bg.webp','img/card-hallway.webp','img/card-suburban.webp'].forEach(load);
+preloadPlace('hallway');preloadPlace('suburban');
 }
 </script>
 </body>
